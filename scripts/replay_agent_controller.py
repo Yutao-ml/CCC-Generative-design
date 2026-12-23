@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import csv
 import json
+import math
 import sys
 import torch
 
@@ -27,6 +28,18 @@ def main():
     options.out.mkdir(parents=True, exist_ok=True)
     with options.log.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
+    if not rows:
+        raise ValueError("The feedback log contains no observations")
+    if options.log.resolve() == (options.out / "physics_feedback_log.csv").resolve():
+        raise ValueError("Use a replay directory separate from the original log")
+    if (options.out / "physics_feedback_log.csv").exists():
+        raise ValueError("Choose a new replay directory to avoid merging logs")
+    required = ("feedback_gain", "surrogate_risk_ucb", "predicted_Jmax_Acm2",
+                "predicted_cum_deltaT_Ks", "epistemic_uncertainty",
+                "curve_health_penalty", "abs_wasserstein_distance")
+    for number, row in enumerate(rows, start=1):
+        if int(row["epoch"]) != number or not all(math.isfinite(float(row[k])) for k in required):
+            raise ValueError(f"Expected a continuous finite log starting at epoch 1, check row {number}")
     mismatches = []
     for row in rows:
         epoch = int(row["epoch"])

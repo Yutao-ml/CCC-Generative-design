@@ -3098,7 +3098,7 @@ def apply_quick_overrides(args: argparse.Namespace) -> None:
         return
     args.epochs = min(args.epochs, 2)
     args.augment_repeats = min(args.augment_repeats, 2)
-    args.batch_size = min(args.batch_size, 2)
+    args.batch_size = 4 if args.physics_feedback else min(args.batch_size, 2)
     args.base_channels = min(args.base_channels, 16)
     args.sample_batch_size = min(args.sample_batch_size, 4)
     args.num_generate = min(args.num_generate, 4)
@@ -3377,6 +3377,8 @@ def train(args: argparse.Namespace) -> Dict[str, object]:
     seed_everything(args.seed)
     device = choose_device(args.device)
     dirs = ensure_dirs(args.output_dir)
+    if args.physics_feedback and (args.physics_feedback_group_size != 4 or args.batch_size % 4):
+        raise ValueError("Use four sections per assembly and a batch size divisible by four")
     physics_feedback = EventTriggeredPhysicsFeedback.from_args(args, device)
     paths = sorted_raw_paths(args.data_dir)
     signature = dataset_signature(paths)

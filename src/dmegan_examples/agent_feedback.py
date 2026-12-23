@@ -10,6 +10,7 @@ COMSOL itself remains a non-differentiable high-fidelity oracle.  Gradients flow
 through the frozen ensemble surrogate, never through COMSOL.
 """
 import csv
+from decimal import Decimal, ROUND_CEILING
 import json
 import math
 from pathlib import Path
@@ -45,6 +46,19 @@ def _read_numeric_csv(path: Path) -> Tuple[np.ndarray, np.ndarray]:
     y = np.asarray([[float(row[name]) for name in TARGET_COLUMNS] for row in rows], dtype=np.float64)
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError("Physics feedback database contains non-finite values")
+    identifiers = [row["run_id"] for row in rows]
+    if len(set(identifiers)) != len(identifiers) or any(not key.strip() for key in identifiers):
+        raise ValueError("Duplicate or blank run identifier")
+    if (y <= 0).any():
+        raise ValueError("Expected positive peak and temperature-range integral")
+    if path.name == "feedback_soft21.csv":
+        from .analysis import response_endpoints
+        expected = {q["record_id"]: (q["Jmax_20ms_A_cm2"], q["temperature_range_integral_K_s"])
+                    for q in response_endpoints(path.parents[1]) if q["role"] == "candidate"}
+        if set(identifiers) != set(expected):
+            raise ValueError("Candidate IDs differ between feedback and response records")
+        if not np.allclose(y, [expected[i] for i in identifiers], rtol=1e-10, atol=1e-10):
+            raise ValueError("Feedback targets differ from integrated response records")
     return x, y
 
 
@@ -158,12 +172,9 @@ def differentiable_volume_fingerprint(
     element model contains only that many physical layers.
     """
     per_image = _per_image_soft_descriptors(images, threshold, temperature)
-    group_size = max(2, int(group_size))
-    usable = (per_image.shape[0] // group_size) * group_size
-    if usable == 0:
-        per_image = per_image.repeat(group_size, 1)[:group_size]
-        usable = group_size
-    grouped = per_image[:usable].reshape(-1, group_size, per_image.shape[1])
+    if group_size != 4 or per_image.shape[0] == 0 or per_image.shape[0] % 4:
+        raise ValueError("The paired response model requires complete groups of four sections")
+    grouped = per_image.reshape(-1, group_size, per_image.shape[1])
     mean = grouped.mean(dim=1)
     std = grouped.std(dim=1, unbiased=False)
     span = grouped.max(dim=1).values - grouped.min(dim=1).values
@@ -172,6 +183,14 @@ def differentiable_volume_fingerprint(
         [value for descriptor in range(7) for value in (mean[:, descriptor], std[:, descriptor], span[:, descriptor])],
         dim=1,
     )
+
+
+def tail_size(count, alpha=0.9):
+    """Number of complete assemblies entering the upper-tail mean."""
+    if count < 1 or not (0 <= alpha < 1):
+        raise ValueError("Expected a positive count and alpha in [0, 1)")
+    expected = (Decimal(1) - Decimal(str(alpha))) * count
+    return int(expected.to_integral_value(rounding=ROUND_CEILING))
 
 
 class EventTriggeredPhysicsFeedback:
@@ -228,12 +247,10 @@ class EventTriggeredPhysicsFeedback:
         normalized_mean = torch.stack([mean[:, 0] / j_scale, mean[:, 1] / t_scale], dim=1)
         normalized_std = torch.stack([std[:, 0] / j_scale, std[:, 1] / t_scale], dim=1)
         ucb = normalized_mean + float(self.args.physics_ucb_beta) * normalized_std
-        # Tail-risk feedback: optimize the worst candidate volumes in the
-        # generated batch instead of only improving its mean response.
+        # Rank complete assemblies. With three assemblies the tail is a single maximum.
         per_volume_risk = F.softplus(ucb - 1.0).mean(dim=1)
         alpha = float(getattr(self.args, "physics_cvar_alpha", 0.90))
-        alpha = min(max(alpha, 0.0), 0.99)
-        tail_count = max(1, int(math.ceil((1.0 - alpha) * per_volume_risk.numel())))
+        tail_count = tail_size(per_volume_risk.numel(), alpha)
         raw_risk = torch.topk(per_volume_risk, k=tail_count, largest=True).values.mean()
         diagnostics = {
             "risk": raw_risk.detach(),
@@ -241,6 +258,10 @@ class EventTriggeredPhysicsFeedback:
             "cum_delta_t": mean[:, 1].mean().detach(),
             "uncertainty": normalized_std.mean().detach(),
         }
+        if not torch.isfinite(raw_risk):
+            raise FloatingPointError("Non-finite feedback risk")
+        diagnostics["assemblies"] = mean.new_tensor(len(per_volume_risk))
+        diagnostics["tail_count"] = mean.new_tensor(tail_count)
         self.current_epoch_values.append(tuple(float(diagnostics[k].cpu()) for k in ("risk", "jmax", "cum_delta_t", "uncertainty")))
         return raw_risk * float(self.gain), diagnostics
 
@@ -330,7 +351,9 @@ class EventTriggeredPhysicsFeedback:
         if event == "oracle_query":
             self._append_csv(Path(log_dir) / "physics_oracle_query_queue.csv", row)
         with (Path(log_dir) / "physics_feedback_state.json").open("w", encoding="utf-8") as handle:
-            json.dump(row, handle, ensure_ascii=False, indent=2)
+            clean = {key: None if isinstance(value, float) and not math.isfinite(value) else value
+                     for key, value in row.items()}
+            json.dump(clean, handle, ensure_ascii=False, indent=2, allow_nan=False)
         return {**row, "save_safe_checkpoint": save_safe, "rollback_requested": self.rollback_requested}
 
     @staticmethod
@@ -340,7 +363,8 @@ class EventTriggeredPhysicsFeedback:
             writer = csv.DictWriter(handle, fieldnames=list(row.keys()))
             if not exists:
                 writer.writeheader()
-            writer.writerow(row)
+            writer.writerow({key: "" if isinstance(value, float) and not math.isfinite(value) else value
+                             for key, value in row.items()})
 
     def state_dict_for_checkpoint(self) -> Dict[str, object]:
         return {

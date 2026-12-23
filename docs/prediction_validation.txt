@@ -1,0 +1,50 @@
+Prediction validation | CCC-Generative-design 1.6.3
+
+1. Study surrogate used in the manuscript
+
+The original feedback model uses the 21-feature morphology representation.
+Held-out validation on the 300 retained candidate assemblies gives the
+following mean coefficients of determination.
+
+Response (units)                              R² (rounded)   R² (unrounded)
+Peak current density at 20 ms (A/cm²)               0.005     0.005297716169655265
+0–50 ms temperature-range integral (K·s)           0.218     0.21825386618419032
+
+The near-zero peak-current score indicates limited held-out predictive
+accuracy for that endpoint. The temperature-range score is also limited.
+The evaluation is an internal check against the retained simulations.
+
+2. Earlier post-study estimator
+
+The exploratory 24-iteration field-assisted estimator from release 1.6.0
+used an additional stationary electrical calculation per assembly and
+training-fold calibration on the same 300-candidate population.
+
+Response (units)                              R² (rounded)   R² (unrounded)
+Peak current density at 20 ms (A/cm²)               0.794     0.79398659472325
+0–50 ms temperature-range integral (K·s)           0.635     0.6347164459344045
+
+This calculation was developed after the study. Its iteration budget was
+explored on these same records. The estimator was outside the original
+generator feedback loop, so these scores describe the supplementary
+method only. Its implementation and saved predictions were excluded
+from the focused 1.6.1 release. They remain in the earlier release archive
+and the 1.7.0 reviewer companion.
+
+3. Evaluation protocol and reproducibility
+
+Five repetitions of five-fold cross-validation were used with NumPy seeds
+0–4. For each repetition, each of the 300 assemblies is predicted once
+from a fit on the other four folds (240 assemblies). Compute R² over the
+pooled 300 held-out predictions for that repetition, then average across
+the five repetitions. There are 1,500 repeated held-out predictions on
+the same 300 assemblies.
+
+Reproduce the study surrogate evaluation from the repository root:
+
+python scripts/validate_surrogate.py --out results/surrogate
+
+The command writes held_out_predictions.csv and surrogate_audit.json.
+The retained response labels, descriptor inputs and section arrays
+remain available in data/agent and data/responses. Model performance and
+the screening results remain independently inspectable.

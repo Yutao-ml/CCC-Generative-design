@@ -22,11 +22,27 @@ For each channel, the predicted mean plus 0.75 times ensemble standard deviation
 
 The training loop adds the weighted tail objective to the DME-GAN structural objective. Fitted response-model buffers do not receive optimizer updates. Current feedback gain remains fixed during an epoch; the state at epoch end selects the next gain.
 
+Each group of four sections contributes one candidate. The default 12 images give three candidates and a tail size of one. The loss therefore equals the largest predicted minibatch penalty under this setting. It has no cross-batch memory. Larger batches change the number selected under the same ceiling rule. The reduced software test has one complete assembly. The nodal tail in Fig. 5d is a separate quantity.
+
+## Prediction check
+
+The manuscript uses the 21-feature model. Internal held-out validation on the retained candidate assemblies yielded a near-zero peak-current R² and limited predictive accuracy for the temperature-range integral. The [prediction validation record](prediction_validation.txt) gives the exact results, protocol and attribution of the earlier field-assisted estimator.
+
+The earlier field-assisted estimator was developed after the study and used additional electrical calculation. Its evaluation is recorded separately in the validation record.
+
+`scripts/validate_surrogate.py` evaluates the original model, high-risk recall, selection at equal shortlist size and leave-one-cohort-out scores. Its optional `--nested` and `--nested-repeats` flags use inner folds for parameter selection. Fold-specific prediction logs are written to the requested output directory.
+
+## Controller records
+
+The Fig. 5c comparison tracks the best risk rank reached during retrospective queries. Its coordinate denotes replay progress. Both archived trajectories end at the same best rank. The adaptive run reached that rank earlier in the recorded sequence. The replay does not estimate the yield of fresh generator samples.
+
 ## Ordered controller and protection
 
 The controller starts with a warm-up interval. Excessive ensemble disagreement attenuates guidance and writes an evaluation request, subject to a cooldown. When progress stalls, the proportional-integral rule can increase guidance if the morphology guard passes and disagreement is limited. Morphology deterioration reduces guidance. Joint risk and morphology deterioration can request restoration of a safe generator checkpoint. The safe checkpoint includes generator and generator-optimizer states.
 
 Parameters and thresholds are recorded in `configs/agent_training.json`. Requests are saved in `physics_oracle_query_queue.csv`; the training entry point uses the supplied fixed response dataset. New response evaluations require separately selected candidate fields and the external simulation workflow. The default entry point does not launch finite-element jobs or replace the response labels.
+
+Controller replay expects an uninterrupted log from epoch 1 and a new output directory. Before a trend window is available, the undefined statistic is recorded as an empty CSV field and a JSON null.
 
 ## Commands and validation
 
@@ -36,4 +52,4 @@ python scripts/train_agent.py --out results/agent_training --device cuda
 python scripts/replay_agent_controller.py --log results/agent_training/logs/physics_feedback_log.csv --out results/controller_replay
 ```
 
-`--quick` reduces model capacity, data presentations and run length for software testing. It can also be passed to the replay command to match such a log. New outputs are stored outside `data/`. The example encoder check reconstructs all 300 descriptor vectors from the NPZ arrays, checks finite nonzero input gradients and fits a response ensemble. Software validation records report these checks; predictive accuracy or new material-performance improvements are not inferred from them.
+`--quick` reduces model capacity, data presentations and run length for software testing. It can also be passed to the replay command to match such a log. New outputs are stored outside `data/`. The example encoder check reconstructs all 300 descriptor vectors from the NPZ arrays, checks finite nonzero input gradients and fits a response ensemble. For held-out errors, use the prediction check above.

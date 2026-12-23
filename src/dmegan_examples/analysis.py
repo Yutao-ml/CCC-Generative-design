@@ -5,6 +5,13 @@ import math
 import numpy as np
 from PIL import Image
 
+GAUGE_LENGTH_UM = 60.0
+REVIEW_LIMIT = 0.10
+MECHANICAL_FIELDS = (
+    "compressive_modulus_GPa", "modulus_ratio", "displacement_to_length_ratio",
+    "meets_modulus_condition", "meets_both_conditions",
+)
+
 ELECTROTHERMAL_KEYS = (
     "Jmean_20ms_A_cm2", "Jmax_20ms_A_cm2",
     "temperature_range_integral_K_s", "maximum_temperature_rise_integral_K_s",
@@ -35,6 +42,10 @@ def response_endpoints(data_root):
         raise ValueError("Repeated mechanical record identifiers")
     if {r["record_id"] for r in histories} != {r["record_id"] for r in mechanics}:
         raise ValueError("Thermal and mechanical record identifiers differ")
+    counts = {role: sum(r["role"] == role for r in mechanics)
+              for role in ("candidate", "electrothermal_reference", "modulus_reference")}
+    if counts != {"candidate": 300, "electrothermal_reference": 1, "modulus_reference": 1} or len(mechanics) != 302:
+        raise ValueError("Expected 300 candidates and one reference of each type")
     output = []
     for mechanical in mechanics:
         record_id = mechanical["record_id"]
@@ -53,23 +64,33 @@ def response_endpoints(data_root):
             raise ValueError(f"Non-finite response in {record_id}")
         if not np.allclose(delta, tmax - tmin, atol=1e-9, rtol=1e-9):
             raise ValueError(f"Temperature difference does not match extrema in {record_id}")
+        if jmax[2] <= 0 or (jmean < 0).any() or (jmax < jmean).any() or (delta < -1e-9).any():
+            raise ValueError(f"Invalid response ordering in {record_id}")
         displacement = float(mechanical["displacement_um"])
         modulus = float(mechanical["compressive_modulus_GPa"])
         if not math.isfinite(displacement) or displacement == 0 or not math.isfinite(modulus) or modulus <= 0:
             raise ValueError(f"Invalid mechanical response in {record_id}")
-        if not math.isclose(0.001 * 60 / abs(displacement), modulus, rel_tol=1e-10, abs_tol=1e-10):
+        if not math.isclose(0.001 * GAUGE_LENGTH_UM / abs(displacement), modulus, rel_tol=1e-10, abs_tol=1e-10):
             raise ValueError(f"Inconsistent compression units in {record_id}")
+        # Store the ratio as a diagnostic. The export has no second face
+        # displacement from which to verify the relative axial movement.
         output.append(dict(
             record_id=record_id, role=mechanical["role"],
             Jmean_20ms_A_cm2=float(jmean[2]), Jmax_20ms_A_cm2=float(jmax[2]),
             temperature_range_integral_K_s=float(np.trapezoid(delta, time_ms * 1e-3)),
             maximum_temperature_rise_integral_K_s=float(np.trapezoid(tmax - 20, time_ms * 1e-3)),
             compressive_modulus_GPa=modulus,
+            displacement_to_length_ratio=abs(displacement) / GAUGE_LENGTH_UM,
         ))
     return output
 
 
-def classify_responses(endpoints):
+def classify_responses(endpoints, *, historical=False):
+    """Keep all electrical and thermal endpoints. Withhold flagged mechanics by default.
+
+    historical=True reproduces the original benchmark arithmetic for audit only.
+    A missing decision must not be counted as a failed mechanical criterion.
+    """
     et = [r for r in endpoints if r["role"] == "electrothermal_reference"]
     cm = [r for r in endpoints if r["role"] == "modulus_reference"]
     if len(et) != 1 or len(cm) != 1:
@@ -77,6 +98,13 @@ def classify_responses(endpoints):
     et, cm = et[0], cm[0]
     if any(et[k] <= 0 for k in ELECTROTHERMAL_KEYS) or cm["compressive_modulus_GPa"] <= 0:
         raise ValueError("Benchmark denominators must be positive")
+    if not historical and cm["displacement_to_length_ratio"] > REVIEW_LIMIT:
+        raise ValueError("The mechanical reference exceeds the displacement review limit")
+    peaks = [r["Jmax_20ms_A_cm2"] for r in endpoints if r["role"] == "candidate"]
+    if not peaks or min(peaks) <= 0:
+        raise ValueError("The current diagnostic requires positive candidate peaks")
+    q1, q3 = np.percentile(np.log(peaks), [25, 75])
+    log_fence = q3 + 3 * (q3 - q1)
     output = []
     for row in endpoints:
         item = row.copy()
@@ -85,6 +113,22 @@ def classify_responses(endpoints):
         item["meets_electrothermal_condition"] = item["electrothermal_ratio"] <= 1
         item["meets_modulus_condition"] = item["modulus_ratio"] >= 1
         item["meets_both_conditions"] = item["meets_electrothermal_condition"] and item["meets_modulus_condition"]
+        item["displacement_to_length_ratio"] = item.pop("displacement_to_length_ratio")
+        item["scope"] = "historical_screening" if historical else "post_hoc_quality_screen"
+        item["relative_displacement_status"] = "two_face_data_unavailable"
+        ratio = row["displacement_to_length_ratio"]
+        item["displacement_review"] = ("at_or_above_length" if ratio >= 1.0
+                                       else "above_10_percent" if ratio > REVIEW_LIMIT else "within_review_limit")
+        item["current_review"] = ("upper_log_outlier" if math.log(row["Jmax_20ms_A_cm2"]) > log_fence
+                                  else "within_upper_fence")
+        if historical:
+            item["mechanical_status"] = "archived_unverified"
+        elif ratio > REVIEW_LIMIT:
+            item["mechanical_status"] = "pending_face_verification"
+            for name in MECHANICAL_FIELDS:
+                item[name] = None
+        else:
+            item["mechanical_status"] = "within_limit_unverified"
         output.append(item)
     return output
 
@@ -118,3 +162,34 @@ def check_structure_response_table(data_root, endpoints):
             maximum_difference = max(maximum_difference, abs(original - recalculated))
     return dict(records=len(rows), structural_features=21, finite_features=True,
                 maximum_response_difference=maximum_difference)
+
+
+def mechanical_subset(data_root, screening):
+    """Export candidate-only mechanics for the post-hoc example, excluding references."""
+    raw = read_csv(Path(data_root) / "responses/mechanical_response.csv")
+    displacement = {row["record_id"]: float(row["displacement_um"]) for row in raw}
+    cohort = {row["run_id"]: row["sampling_method"] for row in read_csv(
+        Path(data_root) / "responses/structure_response.csv")}
+    result = []
+    for row in screening:
+        if row["scope"] != "post_hoc_quality_screen":
+            raise ValueError("Use the default quality screen to construct the subset")
+        if row["role"] != "candidate":
+            continue
+        key = row["record_id"]
+        value = displacement[key]
+        if abs(value) / GAUGE_LENGTH_UM > REVIEW_LIMIT:
+            if any(row[k] is not None for k in MECHANICAL_FIELDS):
+                raise ValueError(f"Expected missing mechanical values for {key}")
+            continue
+        if not math.isclose(row["displacement_to_length_ratio"], abs(value) / GAUGE_LENGTH_UM):
+            raise ValueError(f"Mechanical record mismatch for {key}")
+        result.append(dict(
+            record_id=key, sampling_method=cohort[key], displacement_um=value,
+            displacement_to_length_ratio=row["displacement_to_length_ratio"],
+            compressive_modulus_GPa=row["compressive_modulus_GPa"],
+            modulus_ratio=row["modulus_ratio"], meets_modulus_condition=row["meets_modulus_condition"],
+            meets_both_conditions=row["meets_both_conditions"],
+            mechanical_status=row["mechanical_status"],
+        ))
+    return result

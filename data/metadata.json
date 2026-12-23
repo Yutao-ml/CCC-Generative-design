@@ -1,6 +1,6 @@
 {
   "title": "Example images and retained response data for carbon-ceramic DME-GAN analysis",
-  "version": "1.3.0",
+  "version": "1.6.3",
   "language": "en",
   "license": "CC-BY-4.0",
   "contents": {
@@ -18,8 +18,8 @@
     "structure_response_records": 300,
     "structural_features": 21
   },
-  "selection": "The first 20 numerically ordered saved evaluation fields are included for each comparison model. The first 500 saved fields from the selected epoch-270 screening library are included for DME-GAN. All 302 retained response records are included.",
-  "response_processing": "Only response columns consumed by the examples are exported from the retained solver tables; numerical values are preserved. The 300-row descriptor-response table is supplied with its original numeric values.",
+  "selection": "Twenty saved examples per comparison model and 500 retained DME-GAN screening images. The epoch-270 attribution applies to the inference checkpoint. Per-image sampling checkpoints are unverified. The index identifies the saved screening population separately from the inference export.",
+  "response_processing": "Historical response files preserve exported values. The default example withholds mechanical values and decisions above the post-hoc displacement review limit. Only a single magnitude is available for each assembly.",
   "checkpoint": {
     "selected_epoch": 270,
     "generator_tensor_entries": 64,
@@ -1554,5 +1554,23 @@
     "schema": "soft21-grid100-v1",
     "description": "Paired retained section fields and unchanged response targets for new agent-assisted runs",
     "metadata": "data/agent/metadata.json"
+  },
+  "response_sources_scope": "SHA-256 of 604 original response exports after the legacy text conversion. Read UTF-8 without a BOM, replace each comment containing a CJK character (U+4E00 through U+9FFF) with \"% Table: retained numerical solver output\", then use LF endings and one final LF. Numerical lines are unchanged. MANIFEST.json covers the distributed files.",
+  "response_quality": {
+    "release_status": "post_hoc_mechanical_review",
+    "interpretation": "docs/data_dictionary.md",
+    "relative_compression_verified": false,
+    "candidate_records": 300,
+    "mechanical_subset_candidates": 263,
+    "pending_mechanical_candidates": 37,
+    "loading_length_um": 60,
+    "review_rule": "abs(displacement_um) / 60 > 0.10",
+    "pending_encoding": "empty CSV fields",
+    "historical_replay": "scripts/audit_screening.py",
+    "generated_by": "scripts/run_examples.py",
+    "derived_outputs": [
+      "response_screening.csv",
+      "mechanical_subset.csv"
+    ]
   }
 }

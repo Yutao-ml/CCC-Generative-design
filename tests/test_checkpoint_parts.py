@@ -50,3 +50,31 @@ def test_unexpected_complete_digest_is_rejected(tmp_path):
     example_parts(tmp_path)
     with pytest.raises(ValueError, match="dataset metadata"):
         read_checkpoint_parts(tmp_path, expected_sha256="0" * 64)
+
+
+def test_fresh_sample_provenance_and_latent_replay(tmp_path):
+    import numpy as np
+    import torch
+    from dmegan_examples.inference import replay_sample, sample
+
+    out = tmp_path / "new_samples"
+    sample(ROOT, out, count=2, device="cpu", seed=13)
+    index = json.loads((out / "sample_index.json").read_text("utf-8"))
+    row = index["rows"][0]
+    latent = np.load(out / "latent_vectors.npy", allow_pickle=False)
+    with np.load(out / "fields_float32.npz", allow_pickle=False) as fp:
+        fields = fp["fields"]
+    assert index["selected_epoch"] == 270
+    assert row["latent_sha256"] == hashlib.sha256(latent[0].astype("<f4").tobytes()).hexdigest()
+    assert row["array_sha256"] == hashlib.sha256(fields[0].astype("<f4").tobytes()).hexdigest()
+    assert row["png_sha256"] == hashlib.sha256((out / row["file"]).read_bytes()).hexdigest()
+    state = torch.get_rng_state().clone()
+    for i in [1, 0]:
+        replay = replay_sample(ROOT, out, row=i)
+        np.testing.assert_allclose(replay, fields[i:i+1], atol=1e-6, rtol=1e-6)
+    assert torch.equal(state, torch.get_rng_state())
+    noise = np.load(out / "noise_rng_states.npy", allow_pickle=False)
+    noise[0, 0] ^= 1
+    np.save(out / "noise_rng_states.npy", noise)
+    with pytest.raises(ValueError, match="checksum"):
+        replay_sample(ROOT, out, row=0)

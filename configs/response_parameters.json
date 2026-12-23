@@ -1,5 +1,5 @@
 {
-  "source": "Manuscript-v2 Methods 5.5 and Table 3; retained native model and solver-export records",
+  "source": "Submitted manuscript, Sections 5.5 and 5.7 and Table 3. Mesh dimensions in this configuration describe the reported nominal settings.",
   "domain_um": [
     60,
     60,
@@ -53,7 +53,8 @@
   },
   "compression": {
     "pressure_Pa": 1000000.0,
-    "loading_length_m": 6e-05
+    "loading_length_m": 6e-05,
+    "record_scope": "Archived loaded-face displacement magnitude. A signed two-face export is required to determine relative shortening."
   },
   "material_inputs_SI": {
     "density_kg_m3": [

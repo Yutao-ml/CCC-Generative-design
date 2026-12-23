@@ -8,7 +8,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from dmegan_examples.analysis import load_carbon_field, response_endpoints, classify_responses, read_csv, check_structure_response_table
+from dmegan_examples.analysis import load_carbon_field, response_endpoints, classify_responses, read_csv, check_structure_response_table, mechanical_subset
 from dmegan_examples.morphology import microstructure_stats_single
 
 
@@ -27,6 +27,8 @@ def main():
     parser.add_argument("--seed", type=int, default=1729)
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     args = parser.parse_args()
+    if args.out.resolve().is_relative_to(ROOT / "data"):
+        parser.error("Choose an output directory outside data/")
     if args.out.exists() and any(args.out.iterdir()):
         raise FileExistsError("Use a new or empty output directory")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -47,10 +49,21 @@ def main():
     endpoints = response_endpoints(ROOT / "data")
     screening = classify_responses(endpoints)
     write_csv(args.out / "response_screening.csv", screening)
-    report = dict(saved_image_groups={row["group"]: row["images"] for row in means}, response_records=len(screening),
-                  candidate_records=sum(r["role"] == "candidate" for r in screening),
-                  structure_response_check=check_structure_response_table(ROOT / "data", endpoints),
-                  scope="Demonstration on the released example subsets")
+    subset = mechanical_subset(ROOT / "data", screening)
+    write_csv(args.out / "mechanical_subset.csv", subset)
+    candidates = [row for row in screening if row["role"] == "candidate"]
+    print("All candidate electrothermal records retained. Pending mechanical decisions are blank.")
+    report = dict(
+        saved_image_groups={row["group"]: row["images"] for row in means},
+        response_records=len(screening), candidate_records=len(candidates),
+        structure_response_check=check_structure_response_table(ROOT / "data", endpoints),
+        mechanical_candidates=len(subset),
+        pending_mechanical_candidates=len(candidates) - len(subset),
+        subset_modulus_pass=sum(r["meets_modulus_condition"] for r in subset),
+        subset_joint_pass=sum(r["meets_both_conditions"] for r in subset),
+        upper_log_outliers=[r["record_id"] for r in candidates if r["current_review"] == "upper_log_outlier"],
+        scope="Post-hoc example only. The original two-face displacement convention is unverified.",
+    )
     if not args.skip_generation:
         import torch
         torch.set_num_threads(4)

@@ -18,7 +18,7 @@ def main():
             continue
         content = path.read_bytes()
         records.append(dict(path=relative.as_posix(), bytes=len(content), sha256=hashlib.sha256(content).hexdigest()))
-    (root / "MANIFEST.json").write_text(json.dumps(dict(version="1.3.0", files=records), indent=2) + "\n", encoding="utf-8", newline="\n")
+    (root / "MANIFEST.json").write_text(json.dumps(dict(version="1.6.3", files=records), indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Manifest updated: {len(records)} files")
 
 

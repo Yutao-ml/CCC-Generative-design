@@ -1,9 +1,9 @@
 # Data and code availability
 
-## Data availability
+## Data
 
-Representative carbon-element characterization maps, retained generated-image examples, structural and physical-response records, and paired section-field inputs are distributed through [the GitHub repository](https://github.com/Yutao-ml/CCC-Generative-design). File definitions, units, source hashes and processing rules are documented in `docs/data_dictionary.md`, `docs/agent_methods.md` and `data/agent/metadata.json`. The response values in the paired agent table are preserved from the retained screening records.
+[CCC-Generative-design](https://github.com/Yutao-ml/CCC-Generative-design) provides carbon maps, representative generated images, paired section fields, structural features and simulation records. The [data dictionary](docs/data_dictionary.md) defines the variables, units and sample populations. The selected epoch refers to the inference weights. The archived PNG collection has separate provenance.
 
-## Code availability
+## Code
 
-Code for DME-GAN inference and new agent-assisted training runs, frozen random-Fourier-feature ensemble feedback, event-triggered control, controller replay, morphology analysis and retained-response screening is distributed in [the same repository](https://github.com/Yutao-ml/CCC-Generative-design). The selected epoch-270 inference weights, parameters, dependencies and runnable entry points are included. Training outputs are written to new output directories. The released workflows use retained finite-element labels; external solver automation is managed separately.
+The repository includes inference, morphology analysis, screening, agent-assisted training and log replay. The training entry point starts a new run. Historical finite-element outputs are supplied as tables. The [prediction validation record](docs/prediction_validation.txt) reports the two evaluation methods and results. See [release scope and data status](RELEASE_NOTES.md) for the scope of the archived examples and the known data limitations.

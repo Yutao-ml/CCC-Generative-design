@@ -135,3 +135,125 @@ def test_training_and_inference_share_the_published_generator_architecture():
     training_generator = at.Generator(**config["generator"])
     training_generator.load_state_dict(generator.state_dict(), strict=True)
     assert sum(p.numel() for p in training_generator.parameters()) == 11_881_726
+
+
+@pytest.mark.parametrize("n", [2, 5])
+def test_incomplete_section_sets_are_rejected(n):
+    with pytest.raises(ValueError, match="complete groups of four"):
+        af.differentiable_volume_fingerprint(torch.ones(n, 1, 100, 100))
+
+
+def test_corrupted_target_and_duplicate_id_are_rejected(tmp_path):
+    import shutil
+
+    data = tmp_path / "data"
+    (data / "agent").mkdir(parents=True)
+    shutil.copytree(ROOT / "data/responses", data / "responses")
+    table = data / "agent/feedback_soft21.csv"
+    with (ROOT / "data/agent/feedback_soft21.csv").open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    rows[0]["Jmax_20ms_A_cm2"] = str(2 * float(rows[0]["Jmax_20ms_A_cm2"]))
+    for problem in ["Feedback targets differ", "Duplicate or blank"]:
+        with table.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+            writer.writeheader()
+            writer.writerows(rows)
+        with pytest.raises(ValueError, match=problem):
+            af._read_numeric_csv(table)
+        rows[0]["run_id"] = rows[1]["run_id"]
+
+
+def test_unavailable_trend_is_missing_in_both_log_formats(tmp_path):
+    model, args = model_and_args()
+    controller = af.EventTriggeredPhysicsFeedback(model, args, torch.device("cpu"))
+    observation(controller, 1, folder=tmp_path)
+    state = json.loads((tmp_path / "physics_feedback_state.json").read_text("utf-8"))
+    with (tmp_path / "physics_feedback_log.csv").open(encoding="utf-8", newline="") as stream:
+        row = next(csv.DictReader(stream))
+    assert state["relative_improvement_window"] is None
+    assert row["relative_improvement_window"] == ""
+
+
+@pytest.mark.parametrize("n,k", [(1, 1), (3, 1), (10, 1), (11, 2), (30, 3), (60, 6)])
+def test_tail_uses_assembly_count(n, k):
+    assert af.tail_size(n, 0.90) == k
+
+
+def test_out_of_fold_fit_never_uses_held_out_targets():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from validate_surrogate import fit
+
+    x, y = af._read_numeric_csv(ROOT / "data/agent/feedback_soft21.csv")
+    cfg = json.loads((ROOT / "configs/agent_training.json").read_text("utf-8"))["parameters"]
+    train, test = np.arange(200), np.arange(200, 300)
+    original, spread = fit(x, y, train, test, cfg)
+    changed = y.copy()
+    changed[test] *= 3
+    prediction, new_spread = fit(x, changed, train, test, cfg)
+    np.testing.assert_array_equal(prediction, original)
+    np.testing.assert_array_equal(new_spread, spread)
+    with pytest.raises(ValueError, match="overlap"):
+        fit(x, y, train, train[:10], cfg)
+
+
+def test_tail_comparison_has_explicit_batch_sizes():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from validate_surrogate import tail_diagnostic
+
+    cfg = json.loads((ROOT / "configs/agent_training.json").read_text("utf-8"))["parameters"]
+    y = np.arange(1., 121.).reshape(60, 2)
+    results = tail_diagnostic(y, y, np.zeros_like(y), cfg, [np.arange(60)], 1)
+    assert results["3"]["mean_tail"] == results["3"]["mean_maximum"]
+    assert results["30"]["k"] == 3
+    assert results["30"]["mean_tail"] < results["30"]["mean_maximum"]
+    assert results["30"]["mean_tail_overlap"] == 1
+
+
+def test_selection_budget_and_target_isolation():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from validate_surrogate import held_out_decisions
+
+    cfg = json.loads((ROOT / "configs/agent_training.json").read_text("utf-8"))["parameters"]
+    y = np.arange(1., 81.).reshape(40, 2)
+    folds = [np.arange(20), np.arange(20, 40)]
+    keys = [str(i) for i in range(40)]
+    a, rows = held_out_decisions(y, y, np.zeros_like(y), cfg, folds, keys)
+    _, reversed_labels = held_out_decisions(y[::-1], y, np.zeros_like(y), cfg, folds, keys)
+    assert a["fold_mean"]["both_with_spread"]["lowest_decile_recall"] == 1
+    for i in range(len(y)):
+        for key in rows[i]:
+            if key != "realized_joint_penalty":
+                assert rows[i][key] == reversed_labels[i][key]
+    for split in folds:
+        for rule in a["fold_mean"]:
+            assert sum(rows[i]["selected_low_" + rule] for i in split) == 2
+            assert sum(rows[i]["selected_high_" + rule] for i in split) == 2
+
+
+def test_peak_error_share_uses_all_observations():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from validate_surrogate import peak_influence
+
+    y = np.array([1., 3., 4., 10.])
+    p = np.array([2., 3., 4., 7.])
+    info = peak_influence(["a", "b", "c", "d"], y, p, p*0,
+                          [np.array([0, 3]), np.array([1, 2])])
+    assert info["run_id"] == "d"
+    assert info["largest_training_response"] == 4.
+    assert info["share_of_total_squared_error"] == pytest.approx(0.9)
+    np.testing.assert_array_equal(y, [1., 3., 4., 10.])
+
+
+def test_test_set_margins_do_not_affect_training_scaling():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from validate_surrogate import fit
+
+    x, y = af._read_numeric_csv(ROOT / "data/agent/feedback_soft21.csv")
+    cfg = json.loads((ROOT / "configs/agent_training.json").read_text("utf-8"))["parameters"]
+    train, test = np.arange(200), np.arange(200, 300)
+    first, spread = fit(x, y, train, test, cfg)
+    changed_x = x.copy()
+    changed_x[test[1:]] += 500
+    second, second_spread = fit(changed_x, y, train, test, cfg)
+    np.testing.assert_allclose(first[0], second[0], rtol=1e-6)
+    np.testing.assert_allclose(spread[0], second_spread[0], rtol=1e-6)
