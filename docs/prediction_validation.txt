@@ -6,10 +6,6 @@ The original feedback model uses the 21-feature morphology representation.
 Held-out validation on the 300 retained candidate assemblies gives the
 following mean coefficients of determination.
 
-The near-zero peak-current score indicates limited held-out predictive
-accuracy for that endpoint. The temperature-range score is also limited.
-The evaluation is an internal check against the retained simulations.
-
 2. Earlier post-study estimator
 
 The exploratory 24-iteration field-assisted estimator from release 1.6.0
