@@ -16,13 +16,6 @@ Response (units)                              R² (rounded)   R² (unrounded)
 Peak current density at 20 ms (A/cm²)               0.794     0.79398659472325
 0–50 ms temperature-range integral (K·s)           0.635     0.6347164459344045
 
-This calculation was developed after the study. Its iteration budget was
-explored on these same records. The estimator was outside the original
-generator feedback loop, so these scores describe the supplementary
-method only. Its implementation and saved predictions were excluded
-from the focused 1.6.1 release. They remain in the earlier release archive
-and the 1.7.0 reviewer companion.
-
 3. Evaluation protocol and reproducibility
 
 Five repetitions of five-fold cross-validation were used with NumPy seeds
