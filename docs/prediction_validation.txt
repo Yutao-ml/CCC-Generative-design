@@ -6,10 +6,6 @@ The original feedback model uses the 21-feature morphology representation.
 Held-out validation on the 300 retained candidate assemblies gives the
 following mean coefficients of determination.
 
-Response (units)                              R² (rounded)   R² (unrounded)
-Peak current density at 20 ms (A/cm²)               0.005     0.005297716169655265
-0–50 ms temperature-range integral (K·s)           0.218     0.21825386618419032
-
 The near-zero peak-current score indicates limited held-out predictive
 accuracy for that endpoint. The temperature-range score is also limited.
 The evaluation is an internal check against the retained simulations.
