@@ -18,58 +18,6 @@ from dmegan_examples.analysis import read_csv, response_endpoints, check_structu
 
 TARGETS = ("Jmax_20ms_A_cm2", "temperature_range_integral_K_s")
 
-
-def load_data(root):
-    data = root / "data"
-    check_structure_response_table(data, response_endpoints(data))
-    path = data / "agent/feedback_soft21.csv"
-    keys = [r["run_id"] for r in read_csv(path)]
-    x, y = _read_numeric_csv(path)
-    methods = {r["run_id"]: r["sampling_method"] for r in read_csv(data / "responses/structure_response.csv")}
-    fields, sources = {}, {}
-    for part in sorted((data / "agent").glob("section_fields_*.npz")):
-        with np.load(part, allow_pickle=False) as arrays:
-            ids, images = arrays["run_ids"].tolist(), arrays["fields"]
-            if images.shape != (len(ids), 4, 100, 100):
-                raise ValueError("Unexpected section array shape")
-            for i, key in enumerate(ids):
-                if key in fields:
-                    raise ValueError(f"Duplicate assembly {key}")
-                fields[key] = images[i]
-                sources[key] = (part.relative_to(root).as_posix(), i)
-    if len(keys) != 300 or set(keys) != set(fields) or set(keys) != set(methods):
-        raise ValueError("Candidate identities differ between tables")
-    seen, hashes = set(), set()
-    for row in read_csv(data / "agent/section_sources.csv"):
-        key = row["run_id"]
-        section = int(row["tensor_section_index"])
-        if (key, section) in seen or section not in range(4) or int(row["section"]) != section + 1:
-            raise ValueError(f"Invalid section index for {key}")
-        if sources[key] != (row["npz_file"], int(row["index_in_file"])):
-            raise ValueError(f"Unexpected section location for {key}")
-        digest = row["source_sha256"]
-        if len(digest) != 64 or digest in hashes:
-            raise ValueError("Check source identifiers and group shared sections before validation")
-        hashes.add(digest)
-        seen.add((key, section))
-    if len(seen) != 4 * len(keys):
-        raise ValueError("Incomplete section provenance")
-    images = np.stack([fields[key] for key in keys])
-    if not np.isfinite(images).all() or images.min() < 0 or images.max() > 1:
-        raise ValueError("Expected finite normalized fields")
-    fingerprints = {hashlib.sha256(t.astype("<f8", copy=False).tobytes()).digest()
-                    for assembly in images for t in assembly}
-    if len(fingerprints) != 4 * len(keys):
-        raise ValueError("Duplicate arrays require grouped validation")
-    with torch.no_grad():
-        fields = torch.as_tensor(images, dtype=torch.float32).reshape(-1, 1, 100, 100)
-        np.testing.assert_allclose(differentiable_volume_fingerprint(fields).numpy(), x, rtol=0, atol=1e-7)
-    cohorts = np.array([methods[key] for key in keys])
-    if len(set(cohorts)) != 3 or any(np.sum(cohorts == c) != 100 for c in set(cohorts)):
-        raise ValueError("Expected three sampling cohorts of 100 entries")
-    return keys, cohorts, x, y
-
-
 def ranks(values):
     _, inverse, counts = np.unique(values, return_inverse=True, return_counts=True)
     return (np.cumsum(counts) - 0.5 * (counts + 1))[inverse]
