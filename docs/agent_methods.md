@@ -24,14 +24,6 @@ The training loop adds the weighted tail objective to the DME-GAN structural obj
 
 Each group of four sections contributes one candidate. The default 12 images give three candidates and a tail size of one. The loss therefore equals the largest predicted minibatch penalty under this setting. It has no cross-batch memory. Larger batches change the number selected under the same ceiling rule. The reduced software test has one complete assembly. The nodal tail in Fig. 5d is a separate quantity.
 
-## Prediction check
-
-The manuscript uses the 21-feature model. Internal held-out validation on the retained candidate assemblies yielded a near-zero peak-current R² and limited predictive accuracy for the temperature-range integral. The [prediction validation record](prediction_validation.txt) gives the exact results, protocol and attribution of the earlier field-assisted estimator.
-
-The earlier field-assisted estimator was developed after the study and used additional electrical calculation. Its evaluation is recorded separately in the validation record.
-
-`scripts/validate_surrogate.py` evaluates the original model, high-risk recall, selection at equal shortlist size and leave-one-cohort-out scores. Its optional `--nested` and `--nested-repeats` flags use inner folds for parameter selection. Fold-specific prediction logs are written to the requested output directory.
-
 ## Controller records
 
 The Fig. 5c comparison tracks the best risk rank reached during retrospective queries. Its coordinate denotes replay progress. Both archived trajectories end at the same best rank. The adaptive run reached that rank earlier in the recorded sequence. The replay does not estimate the yield of fresh generator samples.
