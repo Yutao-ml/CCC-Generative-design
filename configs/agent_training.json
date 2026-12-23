@@ -246,9 +246,5 @@
     "physics_target_cum_delta_t": 0.85,
     "physics_ucb_beta": 0.75,
     "physics_cvar_alpha": 0.9,
-    "physics_ensemble_members": 12,
-    "physics_rff_features": 96,
-    "physics_rff_gamma": 0.35,
-    "physics_ridge": 2.0
   }
 }
