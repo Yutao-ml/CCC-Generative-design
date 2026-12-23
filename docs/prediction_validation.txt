@@ -1,5 +1,4 @@
 Prediction validation | CCC-Generative-design 1.6.3
-
 1. Study surrogate used in the manuscript
 
 The original feedback model uses the 21-feature morphology representation.
