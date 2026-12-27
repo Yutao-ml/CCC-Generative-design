@@ -3111,8 +3111,7 @@ def apply_quick_overrides(args: argparse.Namespace) -> None:
     args.candidate_samples = min(args.candidate_samples, 4)
     args.physics_feedback_min_epoch = 1
     args.physics_plateau_window = 3
-    args.physics_ensemble_members = min(args.physics_ensemble_members, 3)
-    args.physics_rff_features = min(args.physics_rff_features, 16)
+    # Keep the response ensemble at its configured size in the smoke run.
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -3342,6 +3341,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--physics-feedback-group-size", type=int, default=4,
                         help="Monte-Carlo volume quadrature samples; not a physical layer count.")
     parser.add_argument("--physics-feedback-initial-gain", type=float, default=0.08)
+    parser.add_argument("--initialize-feedback-gain", action="store_true",
+                        help="Initialize the configured gain on the first eligible control decision.")
     parser.add_argument("--physics-feedback-max-gain", type=float, default=0.55)
     parser.add_argument("--physics-feedback-decay", type=float, default=0.985)
     parser.add_argument("--physics-plateau-window", type=int, default=12)

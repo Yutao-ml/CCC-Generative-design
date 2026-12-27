@@ -55,7 +55,7 @@ def calculate(root):
         raise ValueError("Independent endpoint decisions disagree with the screening table")
     report = {
         "scope": ("Historical replay of all 300 entries except where post_hoc is specified. "
-                  "All modulus results are conditional on displacement interpretation."),
+                  "See audit_evidence.py for signed re-extraction and the separate supported compression case."),
         "post_hoc": {
             "review_rule": "Hold mechanics if abs(displacement_um) / 60 exceeds 0.10",
             "electrothermal_records": len(entries),
@@ -148,7 +148,7 @@ def render_full_range(rows, et, path):
             x = left + width*(i-1)/299
             elements.append(f'<text x="{x:.2f}" y="399" text-anchor="middle" font-size="13">{i}</text>')
     elements += ['<text x="42" y="441" font-size="14">Horizontal axis: ascending rank within each panel. Vertical axes: logarithmic. Hover over a point for its ID.</text>', '</g></svg>']
-    path.write_text("\n".join(elements) + "\n", encoding="utf-8")
+    path.write_text("\n".join(elements) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():

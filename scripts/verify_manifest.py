@@ -12,7 +12,9 @@ def verify_metadata(root, version):
     package = tomllib.loads((root / "pyproject.toml").read_text("utf-8"))["project"]
     metadata = json.loads((root / "data/metadata.json").read_text("utf-8"))
     citation = (root / "CITATION.cff").read_text("utf-8")
-    if (version != package["version"] or version != metadata["version"]
+    module = (root / "src/dmegan_examples/__init__.py").read_text("utf8")
+    if (f'__version__ = "{version}"' not in module or
+            version != package["version"] or version != metadata["version"]
             or not re.search(r"^version: " + re.escape(version) + r"$", citation, re.MULTILINE)):
         raise ValueError("Inconsistent software version across the release")
     generator = json.loads((root / "configs/inference.json").read_text("utf-8"))

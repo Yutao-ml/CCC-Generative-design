@@ -19,8 +19,12 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--config", type=Path, default=ROOT / "configs/agent_training.json")
     parser.add_argument("--quick", action="store_true", help="Match a log produced using --quick")
+    parser.add_argument("--initialize-feedback-gain", action="store_true",
+                        help="Apply the configured initial gain at the first eligible decision.")
     options = parser.parse_args()
     args = make_args(options.config, options.out, "cpu", options.quick)
+    if options.initialize_feedback_gain:
+        args.initialize_feedback_gain = True
     x, y = _read_numeric_csv(ROOT / "data/agent/feedback_soft21.csv")
     model = FrozenRFFEnsemble(x, y, members=args.physics_ensemble_members, features=args.physics_rff_features,
         gamma=args.physics_rff_gamma, ridge=args.physics_ridge, seed=args.seed + 917)

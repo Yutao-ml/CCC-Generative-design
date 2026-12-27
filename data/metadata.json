@@ -1,6 +1,6 @@
 {
   "title": "Example images and retained response data for carbon-ceramic DME-GAN analysis",
-  "version": "1.6.3",
+  "version": "1.8.0",
   "language": "en",
   "license": "CC-BY-4.0",
   "contents": {
@@ -19,7 +19,7 @@
     "structural_features": 21
   },
   "selection": "Twenty saved examples per comparison model and 500 retained DME-GAN screening images. The epoch-270 attribution applies to the inference checkpoint. Per-image sampling checkpoints are unverified. The index identifies the saved screening population separately from the inference export.",
-  "response_processing": "Historical response files preserve exported values. The default example withholds mechanical values and decisions above the post-hoc displacement review limit. Only a single magnitude is available for each assembly.",
+  "response_processing": "Original single-face records are retained for historical counts. Paired 1 MPa exports for two support conditions are stored separately in data/validation.",
   "checkpoint": {
     "selected_epoch": 270,
     "generator_tensor_entries": 64,
@@ -1572,5 +1572,21 @@
       "response_screening.csv",
       "mechanical_subset.csv"
     ]
+  },
+  "post_submission_validation": {
+    "development": 300,
+    "new_same_library_assemblies": 60,
+    "additional_sections": 240,
+    "repeated_controls": 3,
+    "paired_face_records_per_condition": 302,
+    "supports": [
+      "rigid_motion_suppression",
+      "fixed_x0"
+    ],
+    "fine_nodes_per_case": 6724,
+    "pulse_samples_per_case": 101,
+    "surface_frames_per_case": 4,
+    "archived_evaluation_budgets": 17,
+    "archived_replay_events": 16
   }
 }

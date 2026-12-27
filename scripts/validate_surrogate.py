@@ -18,6 +18,58 @@ from dmegan_examples.analysis import read_csv, response_endpoints, check_structu
 
 TARGETS = ("Jmax_20ms_A_cm2", "temperature_range_integral_K_s")
 
+
+def load_data(root):
+    data = root / "data"
+    check_structure_response_table(data, response_endpoints(data))
+    path = data / "agent/feedback_soft21.csv"
+    keys = [r["run_id"] for r in read_csv(path)]
+    x, y = _read_numeric_csv(path)
+    methods = {r["run_id"]: r["sampling_method"] for r in read_csv(data / "responses/structure_response.csv")}
+    fields, sources = {}, {}
+    for part in sorted((data / "agent").glob("section_fields_*.npz")):
+        with np.load(part, allow_pickle=False) as arrays:
+            ids, images = arrays["run_ids"].tolist(), arrays["fields"]
+            if images.shape != (len(ids), 4, 100, 100):
+                raise ValueError("Unexpected section array shape")
+            for i, key in enumerate(ids):
+                if key in fields:
+                    raise ValueError(f"Duplicate assembly {key}")
+                fields[key] = images[i]
+                sources[key] = (part.relative_to(root).as_posix(), i)
+    if len(keys) != 300 or set(keys) != set(fields) or set(keys) != set(methods):
+        raise ValueError("Candidate identities differ between tables")
+    seen, hashes = set(), set()
+    for row in read_csv(data / "agent/section_sources.csv"):
+        key = row["run_id"]
+        section = int(row["tensor_section_index"])
+        if (key, section) in seen or section not in range(4) or int(row["section"]) != section + 1:
+            raise ValueError(f"Invalid section index for {key}")
+        if sources[key] != (row["npz_file"], int(row["index_in_file"])):
+            raise ValueError(f"Unexpected section location for {key}")
+        digest = row["source_sha256"]
+        if len(digest) != 64 or digest in hashes:
+            raise ValueError("Check source identifiers and group shared sections before validation")
+        hashes.add(digest)
+        seen.add((key, section))
+    if len(seen) != 4 * len(keys):
+        raise ValueError("Incomplete section provenance")
+    images = np.stack([fields[key] for key in keys])
+    if not np.isfinite(images).all() or images.min() < 0 or images.max() > 1:
+        raise ValueError("Expected finite normalized fields")
+    fingerprints = {hashlib.sha256(t.astype("<f8", copy=False).tobytes()).digest()
+                    for assembly in images for t in assembly}
+    if len(fingerprints) != 4 * len(keys):
+        raise ValueError("Duplicate arrays require grouped validation")
+    with torch.no_grad():
+        fields = torch.as_tensor(images, dtype=torch.float32).reshape(-1, 1, 100, 100)
+        np.testing.assert_allclose(differentiable_volume_fingerprint(fields).numpy(), x, rtol=0, atol=1e-7)
+    cohorts = np.array([methods[key] for key in keys])
+    if len(set(cohorts)) != 3 or any(np.sum(cohorts == c) != 100 for c in set(cohorts)):
+        raise ValueError("Expected three sampling cohorts of 100 entries")
+    return keys, cohorts, x, y
+
+
 def ranks(values):
     _, inverse, counts = np.unique(values, return_inverse=True, return_counts=True)
     return (np.cumsum(counts) - 0.5 * (counts + 1))[inverse]
@@ -49,36 +101,45 @@ def score(y, p, sd, ref, median):
 def fit(x, y, train, test, cfg, params=None):
     if np.intersect1d(train, test).size:
         raise ValueError("Training and test sets overlap")
-    gamma, ridge, log = params or (cfg["physics_rff_gamma"], cfg["physics_ridge"], False)
-    target = np.log(y[train]) if log else y[train]
-    model = FrozenRFFEnsemble(x[train], target, members=cfg["physics_ensemble_members"],
+    gamma, ridge = params or (cfg["physics_rff_gamma"], cfg["physics_ridge"])
+    model = FrozenRFFEnsemble(x[train], y[train], members=cfg["physics_ensemble_members"],
                               features=cfg["physics_rff_features"], gamma=gamma, ridge=ridge,
                               seed=cfg["seed"] + 917)
     with torch.no_grad():
-        mean, sd, members = model(torch.tensor(x[test], dtype=torch.float32))
-        if log:
-            recovered = members.double().exp()
-            mean, sd = recovered.mean(dim=0), recovered.std(dim=0, unbiased=False)
+        mean, sd, _ = model(torch.tensor(x[test], dtype=torch.float32))
         out = mean.double().numpy(), sd.double().numpy()
     if not all(np.isfinite(a).all() for a in out):
         raise ArithmeticError("Non-finite prediction")
     return out
 
 
+GRID = [(gamma, ridge) for gamma in (0.001, 0.003, 0.01, 0.03, 0.1, 0.35)
+        for ridge in (0.01, 0.1, 0.5, 2.0)]
+
+
+def select_parameters(x, y, train, cfg, seed):
+    """Choose one shared RFF bandwidth and ridge weight using inner training data only."""
+    if len(np.unique(train)) != len(train) or len(train) < 8:
+        raise ValueError("Distinct training records are required")
+    scales = np.array([cfg["physics_target_jmax"], cfg["physics_target_cum_delta_t"]])
+    losses = np.zeros(len(GRID))
+    for valid in np.array_split(np.random.default_rng(seed).permutation(train), 4):
+        inner = np.setdiff1d(train, valid)
+        for j, choice in enumerate(GRID):
+            pred, _ = fit(x, y, inner, valid, cfg, choice)
+            losses[j] += np.abs((pred-y[valid])/scales).sum()
+    losses /= (2 * len(train))
+    best = int(np.argmin(losses))
+    return dict(gamma=GRID[best][0], ridge=GRID[best][1], inner_normalized_mae=float(losses[best]),
+                inner_seed=seed, grid_normalized_mae=losses.tolist())
+
+
 def tune(x, y, train, test, cfg, seed):
-    # Exploratory sensitivity analysis. No outer-test response is used for selection.
-    options = [(g, r, log) for g in (0.001, 0.003, 0.01, 0.03, 0.1, 0.35)
-               for r in (0.01, 0.1, 0.5, 2.0) for log in (False, True)]
-    loss = np.zeros((len(options), 2))
-    for validation in np.array_split(np.random.default_rng(seed).permutation(train), 4):
-        inner = np.setdiff1d(train, validation)
-        for j, choice in enumerate(options):
-            prediction, _ = fit(x, y, inner, validation, cfg, choice)
-            loss[j] += ((prediction-y[validation])**2).sum(axis=0)
-    best = [options[i] for i in loss.argmin(axis=0)]
-    outputs = [fit(x, y, train, test, cfg, params) for params in best]
-    return (np.column_stack([outputs[j][0][:, j] for j in range(2)]),
-            np.column_stack([outputs[j][1][:, j] for j in range(2)]), best)
+    if np.intersect1d(train, test).size:
+        raise ValueError("Training and test sets overlap")
+    choice = select_parameters(x, y, train, cfg, seed)
+    pred, sd = fit(x, y, train, test, cfg, (choice["gamma"], choice["ridge"]))
+    return pred, sd, choice
 
 
 def tail_diagnostic(y, pred, sd, cfg, partitions, seed):
@@ -212,6 +273,9 @@ def evaluate(root, out, tuning=False, nested_repeats=False):
         "default_assemblies": cfg["batch_size"] // cfg["physics_feedback_group_size"],
         "protocols": {},
     }
+    if tuning or nested_repeats:
+        report["grid_gamma_ridge"] = GRID
+        report["tuning_criterion"] = "Mean absolute errors divided by 135 A/cm^2 and 0.85 K s, averaged over channels."
     rows = []
     for label, folds, nested in protocols:
         if not np.array_equal(np.sort(np.concatenate(folds)), indices):
@@ -227,7 +291,7 @@ def evaluate(root, out, tuning=False, nested_repeats=False):
             if nested:
                 pred, sd, choices = tune(x, y, train, test, cfg, 3000 + f)
                 name = str(f) if "repeat_" in label else str(groups[test[0]])
-                selected[name] = dict(zip(TARGETS, choices))
+                selected[name] = choices
             else:
                 pred, sd = fit(x, y, train, test, cfg)
             estimate[test], spread[test] = pred, sd
@@ -240,7 +304,7 @@ def evaluate(root, out, tuning=False, nested_repeats=False):
         else:
             item["by_held_out_cohort"] = {str(groups[test[0]]): metrics(test) for test in folds}
         if selected:
-            item["inner_selections_gamma_ridge_log"] = selected
+            item["inner_selections"] = selected
         item["current_peak_influence"] = peak_influence(keys, y[:, 0], estimate[:, 0], spread[:, 0], folds)
         item["held_out_selection"], decisions = held_out_decisions(y, estimate, spread, cfg, folds, keys)
         report["protocols"][label] = item
@@ -265,13 +329,25 @@ def evaluate(root, out, tuning=False, nested_repeats=False):
         report[prefix + "selection_mean"] = {
             name: average_dict([r[name] for r in rules]) for name in rules[0]}
     out.mkdir(parents=True, exist_ok=False)
+    if nested_repeats:
+        report["nested_tail_repeat_mean"] = {
+            n: average_dict([run["tail_diagnostics"][n] for run in runs])
+            for n in runs[0]["tail_diagnostics"]}
+        # Only the out-of-fold results above measure prediction performance.
+        choice = select_parameters(x, y, indices, cfg, 3000)
+        report["all_records_refit_choice"] = choice
+        config = json.loads((root / "configs/agent_training.json").read_text(encoding="utf-8"))
+        config["description"] = "Post-submission RFF hyperparameter refit on 300 records for new runs"
+        config["parameters"].update(physics_rff_gamma=choice["gamma"], physics_ridge=choice["ridge"])
+        (out / "refit_config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8", newline="\n")
     with (out / "held_out_predictions.csv").open("w", newline="", encoding="utf-8") as fp:
         writer = csv.DictWriter(fp, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     (out / "surrogate_audit.json").write_text(json.dumps(report, allow_nan=False, indent=2) + "\n",
                                              encoding="utf-8")
-    print(json.dumps(report["five_repeat_mean"], indent=2))
+    print(json.dumps({key: value for key, value in report.items()
+                      if key.endswith("five_repeat_mean")}, indent=2))
 
 
 if __name__ == "__main__":
@@ -284,6 +360,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.out.exists() or args.out.resolve().is_relative_to((ROOT / "data").resolve()):
         parser.error("Choose a new output directory outside data/")
-    torch.set_num_threads(4)
+    torch.set_num_threads(1)
     evaluate(ROOT, args.out, args.nested, args.nested_repeats)
 

@@ -38,9 +38,13 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--quick", action="store_true", help="Reduced-capacity software check; not a scientific comparison")
+    parser.add_argument("--initialize-feedback-gain", action="store_true",
+                        help="Apply the configured initial gain at the first eligible decision.")
     options = parser.parse_args()
     torch.set_num_threads(4)
     args = make_args(options.config, options.out, options.device, options.quick)
+    if options.initialize_feedback_gain:
+        args.initialize_feedback_gain = True
     result = agent_training.train(args)
     print(json.dumps(dict(output=str(args.output_dir), quick=options.quick,
                          scope="New agent-assisted training run", selected_epoch=result.get("best_candidate_epoch")), indent=2))

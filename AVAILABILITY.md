@@ -2,8 +2,8 @@
 
 ## Data
 
-[CCC-Generative-design](https://github.com/Yutao-ml/CCC-Generative-design) provides carbon maps, representative generated images, paired section fields, structural features and simulation records. The [data dictionary](docs/data_dictionary.md) defines the variables, units and sample populations. The selected epoch refers to the inference weights. The archived PNG collection has separate provenance.
+The [project repository](https://github.com/Yutao-ml/CCC-Generative-design) contains measured carbon maps, generated examples, the selected inference checkpoint and the retained response records. [Data definitions](docs/data_dictionary.md) describe the populations and units. [Supplementary validation](docs/validation.md) includes 60 additional assemblies from the same structural library, three repeat electrothermal solves, signed face means, recorded replay budgets, and the registered section and power data for REF and ET.
 
 ## Code
 
-The repository includes inference, morphology analysis, screening, agent-assisted training and log replay. The training entry point starts a new run. Historical finite-element outputs are supplied as tables. The [prediction validation record](docs/prediction_validation.txt) reports the two evaluation methods and results. See [release scope and data status](RELEASE_NOTES.md) for the scope of the archived examples and the known data limitations.
+The repository contains DME-GAN inference, descriptor analysis, response screening, a differentiable random-Fourier-feature ensemble, controller training and replay, and scripts for testing the original and refitted ensemble. [Release notes](RELEASE_NOTES.md) identify the changes from the study configuration. The [reproduction commands](README.md#run-the-checks) use stored FE outputs. The complete structure library, the original solver projects and all historical generator training runs are outside this example archive.

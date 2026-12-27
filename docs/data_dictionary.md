@@ -62,13 +62,11 @@ For each record, the electrothermal ratio is the maximum of the four response ra
 
 ## Screening checks
 
-The historical extraction used the absolute loaded-face mean axial displacement. Relative shortening requires both signed face means unless the opposite face has zero mean axial displacement. The original 1 MPa tables contain one magnitude. A separate fixed-support calculation at 100 Pa changed the apparent modulus distribution and is excluded from the study tables. Historical modulus counts depend on this distinction.
+The study export stores the absolute mean axial displacement at the loaded face. Its derived modulus depends on the displacement reference. Under rigid-motion suppression both faces can move. New signed exports at 1 MPa and an explicit fixed-support sensitivity run are provided under [validation](validation.md). The original and fixed-support files describe distinct boundary conditions.
 
-The checksum-verified 1.6.0 archive records SYS_100 at 84.87186920838158 µm with an apparent modulus of 0.000706948021289422 GPa. A divergent local working copy recorded 34.87186921 µm with the rounded archived modulus and failed manifest verification. The archived values are retained. The archived loaded-face displacement magnitude corresponds to 141.45% of the 60 µm gauge length. Verification of relative shortening requires both signed face means under the study condition.
+The historical arithmetic gives 63 modulus-only passes and 237 entries meeting neither class. The optional displacement flag above 0.1 of the gauge length holds 37 decisions. This leaves 263 records and preferentially excludes low apparent moduli. That flag and the sign of the two-face difference test different properties. Use the [paired results](../data/validation/original_support_faces.csv) to inspect the signed displacements.
 
-`scripts/run_examples.py` generates `response_screening.csv` with 300 candidates and two benchmarks. Its post-hoc review flag holds 37 mechanical decisions where the stored magnitude divided by 60 µm exceeds 0.10. A blank decision means pending. The derived `mechanical_subset.csv` includes 263 candidates and excludes all 37 flagged mechanical decisions, including SYS_100. The cutoff preferentially removes low apparent moduli. The historical counts remain 63 modulus-only passes and 237 candidates meeting neither benchmark. The diagnostic subset gives 63 and 200, respectively. Use the complete archive for historical counts.
-
-`scripts/audit_screening.py` reports the two populations separately, plots all 300 records in `full_range.svg` and checks the effect of each threshold. The temperature-range limit alone excludes all 300 candidates. Local current peaks are sensitive to discretization. The archived peak for SYS_094 is approximately 3497.18 A/cm², above the 800 A/cm² limit in Fig. 5g. Same-condition peak convergence remains unverified. The full-range display uses continuous log scales.
+The [full-range screening plot](full_range.svg) shows every candidate. SYS_094 has a peak of 3497.18 A/cm², above the 800 A/cm² display limit of Fig. 5g. A repeat at the same discretization reproduces this peak. Mesh convergence remains untested. The temperature-range limit alone excludes all 300 assemblies.
 
 ### Signed displacement check
 
@@ -88,9 +86,9 @@ The AR, VAE, diffusion and GAN folders each contain the first 20 saved evaluatio
 
 `structure_response.csv` contains 300 retained records. Seven section-level quantities are summarized by the across-section mean, population standard deviation and range, forming 21 features. The quantities are normalized intensity mean and standard deviation, binary carbon-mask occupancy, uniformity, aggregation, interface density and normalized radial correlation length. The suffix `section_sd` means population standard deviation across representative sections.
 
-For this retained table, uniformity is 1/(1+CV) on a 10x10 partition; aggregation is the largest eight-connected carbon component divided by carbon area; interface density uses a 3x3 morphological gradient; radial correlation length is normalized by half the image width. These seven screening descriptors are separate from the 14 per-image evaluation descriptors described above. The table is provided for inspection; this release does not fit a new surrogate or perform a generator-feedback experiment.
+For this retained table, uniformity is 1/(1+CV) on a 10x10 partition; aggregation is the largest eight-connected carbon component divided by carbon area; interface density uses a 3x3 morphological gradient; radial correlation length is normalized by half the image width. These seven screening descriptors are separate from the 14 per-image evaluation descriptors described above. The response model uses the separate smooth encoding in `feedback_soft21.csv`.
 
-The response columns give average and maximum current density at 20 ms (A/cm^2), integrated temperature range and maximum temperature rise (K*s), and effective compressive modulus (GPa). `Keff_GPa` is the retained column identifier for compressive modulus. `run_id` links each row to the transient and mechanical response tables. Cohorts can share assemblies; row count is not an independent-experiment count.
+The response columns give average and maximum current density at 20 ms (A/cm^2), integrated temperature range and maximum temperature rise (K*s), and effective compressive modulus (GPa). `Keff_GPa` is the retained column identifier for compressive modulus. `run_id` links each row to the transient and mechanical response tables. The three cohorts draw from one library. The 1,200 paired section fields have distinct numerical content.
 
 ## Settings reported in the manuscript
 
@@ -113,3 +111,7 @@ The generator-state export is stored as three ordered binary parts of 20,000,000
 `feedback_soft21.csv` contains smooth descriptor inputs calculated by the released feedback encoder, with unchanged maximum-current-density and thermal-integral targets linked by `run_id`. The `feature_schema` field identifies this encoding. The existing 21-column screening table retains its original descriptor definitions. The validation script checks section uniqueness across the retained records.
 
 The response scales 135 A/cm^2 and 0.85 K*s normalize the two channels before the ensemble-dispersion contribution and softplus penalty are calculated. Further algorithm definitions and run instructions are in `agent_methods.md`.
+
+## Post-submission checks
+
+See [validation.md](validation.md) for the additional data, units, sample definitions and reproduction commands.

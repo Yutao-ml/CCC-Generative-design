@@ -62,7 +62,7 @@ def main():
         subset_modulus_pass=sum(r["meets_modulus_condition"] for r in subset),
         subset_joint_pass=sum(r["meets_both_conditions"] for r in subset),
         upper_log_outliers=[r["record_id"] for r in candidates if r["current_review"] == "upper_log_outlier"],
-        scope="Post-hoc example only. The original two-face displacement convention is unverified.",
+        scope="Historical arithmetic only. Use audit_evidence.py for paired face means and fixed-support results.",
     )
     if not args.skip_generation:
         import torch

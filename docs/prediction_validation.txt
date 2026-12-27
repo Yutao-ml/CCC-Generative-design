@@ -1,34 +1,67 @@
-Prediction validation | CCC-Generative-design 1.6.3
-1. Study surrogate used in the manuscript
+Prediction validation | CCC-Generative-design 1.8.0
 
-The original feedback model uses the 21-feature morphology representation.
-Held-out validation on the 300 retained candidate assemblies gives the
-following mean coefficients of determination.
+Scope
+The manuscript configuration and the post-submission refit use the same
+21 smooth inputs, 12 bootstrap ridge fits, 96 random Fourier features per
+fit and two physical outputs. Only the common gamma and ridge coefficients
+are tuned. No auxiliary prediction model or test-time field calculation
+enters either prediction. Simulation supplies the response labels.
 
-2. Earlier post-study estimator
+Results on the 300 development assemblies
+Five repetitions of five-fold validation, averaged over repetitions.
+The refit column uses four-fold parameter selection inside each training
+partition. Predictions for each repetition are pooled across its five
+test folds before computing each response metric.
 
-The exploratory 24-iteration field-assisted estimator from release 1.6.0
-used an additional stationary electrical calculation per assembly and
-training-fold calibration on the same 300-candidate population.
+Metric                                      Original        Nested refit
+Peak current density at 20 ms
+  R²                                         0.00530           0.00582
+  MAE (A/cm²)                               62.34             61.51
+  Spearman rank correlation                  0.377             0.324
+Temperature-range integral over 0–50 ms
+  R²                                         0.21825           0.49602
+  MAE (K·s)                                  0.572             0.502
+  Spearman rank correlation                  0.555             0.613
 
-Response (units)                              R² (rounded)   R² (unrounded)
-Peak current density at 20 ms (A/cm²)               0.794     0.79398659472325
-0–50 ms temperature-range integral (K·s)           0.635     0.6347164459344045
+Holding out one entire sampling cohort at a time gives pooled R² values
+of -0.0133 and -0.0125 for current, and 0.0799 and 0.1773 for the thermal
+integral, respectively. All development records enter these calculations,
+including SYS_094. Repetitions reuse the same 300 assemblies.
 
-3. Evaluation protocol and reproducibility
+Additional simulation holdout
+The original settings (gamma 0.35, ridge 2.0) and the shared settings
+selected on all 300 records (gamma 0.01, ridge 0.5) were evaluated on
+60 new assemblies from the same structural library. Three repeated
+reference cases check agreement with the archive and do not enter scores.
 
-Five repetitions of five-fold cross-validation were used with NumPy seeds
-0–4. For each repetition, each of the 300 assemblies is predicted once
-from a fit on the other four folds (240 assemblies). Compute R² over the
-pooled 300 held-out predictions for that repetition, then average across
-the five repetitions. There are 1,500 repeated held-out predictions on
-the same 300 assemblies.
+Metric                                      Original        Refit
+Peak current density at 20 ms
+  R²                                         0.03933           0.13031
+  MAE (A/cm²)                               54.876            50.738
+  RMSE (A/cm²)                              89.094            84.770
+Temperature-range integral over 0–50 ms
+  R²                                         0.14602           0.29049
+  MAE (K·s)                                  0.5541            0.4751
+  RMSE (K·s)                                 1.0519            0.9588
+Joint predicted penalty
+  Spearman rank correlation                  0.365             0.552
+  Highest-decile overlap                     2/6               3/6
 
-Reproduce the study surrogate evaluation from the repository root:
+Paired MAE decrease, original minus refit, with 95% percentile intervals
+from 5,000 resamples of the 60 assembly pairs conditional on the fits
+  Current (A/cm²)        4.138   [-4.691, 13.289]
+  Thermal (K·s)          0.0790  [ 0.0149, 0.1423]
 
-python scripts/validate_surrogate.py --out results/surrogate
+The thermal error decreases on this holdout. The current interval spans
+zero. A constant prediction at the development median has a current MAE
+of 47.214 A/cm², lower than either fit. Reliable prediction of extreme
+current density remains unresolved. The new assemblies share the library,
+constitutive mapping and discretization with the development data.
 
-The command writes held_out_predictions.csv and surrogate_audit.json.
-The retained response labels, descriptor inputs and section arrays
-remain available in data/agent and data/responses. Model performance and
-the screening results remain independently inspectable.
+Reproduction from the repository root
+python scripts/validate_surrogate.py --nested --nested-repeats --out results/cv
+python scripts/validate_holdout.py --out results/holdout
+
+See docs/validation.md for split rules, decision checks and limitations.
+The row-level predictions for the additional assemblies are archived in
+data/validation/holdout_predictions.csv.

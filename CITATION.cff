@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "This citation describes the software. Cite the associated article separately."
 title: "Example resources for Morphology-constrained generative design of heterogeneous microstructures with adaptive tail-risk electrothermal guidance"
 type: software
-version: 1.6.3
+version: 1.8.0
 authors:
   - family-names: Huang
     given-names: Yutao
