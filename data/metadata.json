@@ -1,6 +1,6 @@
 {
   "title": "Example images and retained response data for carbon-ceramic DME-GAN analysis",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "language": "en",
   "license": "CC-BY-4.0",
   "contents": {
@@ -18,7 +18,7 @@
     "structure_response_records": 300,
     "structural_features": 21
   },
-  "selection": "Twenty saved examples per comparison model and 500 retained DME-GAN screening images. The epoch-270 attribution applies to the inference checkpoint. Per-image sampling checkpoints are unverified. The index identifies the saved screening population separately from the inference export.",
+  "selection": "Twenty examples for each comparison model and the final export of 500 images from the selected epoch-270 run. Historical responses remain attached to their own section arrays.",
   "response_processing": "Original single-face records are retained for historical counts. Paired 1 MPa exports for two support conditions are stored separately in data/validation.",
   "checkpoint": {
     "selected_epoch": 270,
@@ -1573,7 +1573,7 @@
       "mechanical_subset.csv"
     ]
   },
-  "post_submission_validation": {
+  "historical_validation": {
     "development": 300,
     "new_same_library_assemblies": 60,
     "additional_sections": 240,
@@ -1588,5 +1588,19 @@
     "surface_frames_per_case": 4,
     "archived_evaluation_budgets": 17,
     "archived_replay_events": 16
+  },
+  "matched_evaluation": {
+    "development": 300,
+    "holdout": 125,
+    "calibration": 100,
+    "prospective": 100,
+    "policy_arms": 4,
+    "seeds_per_arm": 3,
+    "draws_per_seed": 16,
+    "definition": "docs/matched.md",
+    "endpoints": [
+      "Jmax_20ms_A_cm2",
+      "cum_deltaT_Ks"
+    ]
   }
 }

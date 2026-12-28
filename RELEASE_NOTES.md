@@ -1,18 +1,17 @@
-# Release 1.8.0
+# Version 1.9.0
 
-This post-submission update separates the study calculations from additional validation. It retains the archived response tables, image collection and inference parameters. No historical labels, candidate counts or field values were adjusted to improve a score.
+## Epoch-270 data
 
-## Restoration and verification
+The 500 illustrative DME-GAN images from [version 1.8.0](https://github.com/Yutao-ml/CCC-Generative-design/tree/00095a3c1fb16ac59ccf1a1519aaaa48674647bf) are replaced by the 500 final exports identified in the generation log. Each PNG is stored unchanged inside a ZIP archive. The selected generator, the 32 characterization images, the 80 comparison examples and the historical response records are unchanged. The historical library cannot be relabeled as output of this checkpoint.
 
-The previous main branch contained incomplete agent definitions and a missing feature table. This release restores the paired smooth inputs, controller and validation entry points from the [complete 1.6.3 revision](https://github.com/Yutao-ml/CCC-Generative-design/tree/f81929074a4a2e811273ff610e5fe224aaf7a1fb) and rebuilds the manifest. The validation record reports both study endpoints. Earlier scores from a field-assisted estimator do not describe the manuscript surrogate and are outside the comparisons in this release.
+## New numerical checks
 
-## Additional calculations
+- 300 matched training assemblies, 125 validation assemblies, 100 calibration assemblies and 100 additional test assemblies have disjoint section IDs. The [matched analysis](docs/matched.md) records the training-only selection procedure and the two held-out evaluations.
+- The original 21-input architecture is retained. Updated inputs improve population alignment. Peak-current prediction remains insufficient for exclusion decisions. The [new electrothermal ranking](data/paired/verified_screen.csv) uses all 125 FE pairs, including extreme responses. It is independent of historical combined mechanical and electrothermal counts.
+- Three training seeds compare the original generator, unguided continuation, fixed guidance and adaptive guidance. Each arm supplies 48 new assemblies without filtering. The adaptive arm reduces mean FE penalty by 10.16% relative to fixed guidance and 12.02% relative to unguided continuation. Its upper decile boundary exceeds the original generator's. See [per-seed differences](data/paired/policy_scores.json).
+- The [fixed-pool replay](docs/validation.md) is preserved. It measures query efficiency. The independent continuation experiment measures new generator draws.
+- The original compression convention and [two-face displacement checks](docs/validation.md#compression) remain separate. This update makes no change to mechanical results.
 
-- Both settings use the same 21 inputs, 12 bootstrap ridge models and 96 random Fourier features per model. The original parameters remain the default. The optional refit changes only the shared kernel and ridge coefficients. The inner-fold criterion uses both physical response channels on their original scales.
-- Sixty new assemblies from the same library were evaluated after parameter selection. Their 240 sections are disjoint from the development sections. Three repeat solves check numerical agreement with archived records. [Scores and protocol](docs/prediction_validation.txt) include the weaker peak-current results.
-- The optional `--initialize-feedback-gain` switch addresses zero gain persisting through multiplicative attenuation. Use the same switch for a new training run and its replay. It has no role in scoring the frozen ensemble. A reduced test now retains all ensemble members and features.
-- The archived Fig. 5c budget series, section-level observations and terminal power data support the [response audit](docs/validation.md). The representative cases received the same pulse with different terminal voltages.
-- All 302 compression cases were solved again at 1 MPa under the original rigid-motion suppression and separately with a fixed support. The stored CM value of 2.094 GPa reproduces the loaded-face magnitude convention. The original-support repeat gives 31.769 GPa from the two face means under the relative displacement definition in Section 5.7. Thirty-five candidates have nonpositive relative shortening. This discrepancy requires review. The second condition changes the boundary constraint. Its counts must remain separate from the historical Fig. 5h–i counts.
-- The full-range plot includes SYS_094. A repeat solve confirmed the archived value at the screening resolution. The extreme peak remains in every development-set analysis.
+## Reuse
 
-The new validation measures prediction on simulated assemblies and supports a numerical audit of the reported comparisons. A prospective comparison of freshly generated populations under matched simulation budgets remains open.
+The image reader, index and tests now support checked archive members. Code using the old standalone paths can extract the collection with `python scripts/image_store.py --out results/epoch270`. Historical results remain accessible through the [previous release notes](https://github.com/Yutao-ml/CCC-Generative-design/blob/00095a3c1fb16ac59ccf1a1519aaaa48674647bf/RELEASE_NOTES.md).

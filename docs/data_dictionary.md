@@ -47,7 +47,7 @@ Descriptors are computed on each normalized field. The binary mask uses the reta
 | `autocorr_y` | Normalized one-pixel vertical intensity autocorrelation | 1 |
 | `component_area_max` | Largest component area | pixel^2 |
 
-The example script reports per-image descriptors and arithmetic group means for six groups: characterization, AR, VAE, diffusion, GAN and DME-GAN. Their saved-set sizes and source populations differ. These descriptive summaries do not re-estimate the article's full model-comparison statistics.
+The example script reports per-image descriptors and arithmetic group means for six groups: characterization, AR, VAE, diffusion, GAN and DME-GAN. Their saved-set sizes and source populations differ. These descriptive summaries do not re-estimate the full model-comparison statistics.
 
 ## Response data
 
@@ -80,7 +80,7 @@ Supply all 302 IDs for one pressure, gauge length and support condition. Both fa
 
 ## Saved image subsets and source index
 
-The AR, VAE, diffusion and GAN folders each contain the first 20 saved evaluation images in numeric order. DME-GAN contains the first 500 entries from a retained screening library. Earlier releases used checkpoint-specific group names. The current `retained_dmegan_screening_library` label records the population without assigning an unverified sampling epoch. The original identifiers and image hashes are unchanged. The 500 PNGs are distinct from the 1,200 interpolation sections used for the agent.
+The AR, VAE, diffusion and GAN folders each contain the first 20 saved evaluation images in numeric order. The DME-GAN collection contains the first 500 final exports at epoch 270. For these rows the archive column gives the ZIP path and the basename of file gives the member name. The SHA-256 column covers the uncompressed PNG. The 500 fields map to 125 new four-section assemblies only. The historical agent arrays retain their original response IDs. See the [cohort definitions](matched.md).
 
 ## Structure-response table
 
@@ -90,9 +90,9 @@ For this retained table, uniformity is 1/(1+CV) on a 10x10 partition; aggregatio
 
 The response columns give average and maximum current density at 20 ms (A/cm^2), integrated temperature range and maximum temperature rise (K*s), and effective compressive modulus (GPa). `Keff_GPa` is the retained column identifier for compressive modulus. `run_id` links each row to the transient and mechanical response tables. The three cohorts draw from one library. The 1,200 paired section fields have distinct numerical content.
 
-## Settings reported in the manuscript
+## Physical and training settings
 
-`data/model_settings/four_model_settings.csv` and `material_parameters.csv` reproduce the corresponding settings and material-input tables in the audited manuscript. `configs/response_parameters.json` records the retained domain, excitation, heat-transfer, output-interval and compression settings. The constitutive inputs are prescribed equivalent-property values. The example script reads retained outputs and does not rerun these finite-element models.
+`data/model_settings/four_model_settings.csv` and `material_parameters.csv` reproduce the corresponding settings and material-input tables in the reference configuration. `configs/response_parameters.json` records the retained domain, excitation, heat-transfer, output-interval and compression settings. The constitutive inputs are prescribed equivalent-property values. The example script reads retained outputs and does not rerun these finite-element models.
 
 
 ## Generated tables
@@ -112,6 +112,6 @@ The generator-state export is stored as three ordered binary parts of 20,000,000
 
 The response scales 135 A/cm^2 and 0.85 K*s normalize the two channels before the ensemble-dispersion contribution and softplus penalty are calculated. Further algorithm definitions and run instructions are in `agent_methods.md`.
 
-## Post-submission checks
+## Additional checks
 
 See [validation.md](validation.md) for the additional data, units, sample definitions and reproduction commands.

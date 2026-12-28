@@ -1,4 +1,4 @@
-"""Inference with the paper-selected epoch-270 generator."""
+"""Inference with the selected epoch-270 generator."""
 from pathlib import Path
 import hashlib
 import io

@@ -1,5 +1,5 @@
 {
-  "description": "Post-submission RFF hyperparameter refit on 300 records for new runs",
+  "description": "Historical-library RFF hyperparameter refit on 300 records for new runs",
   "parameters": {
     "image_size": 512,
     "num_generate": 500,

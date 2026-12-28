@@ -337,7 +337,7 @@ def evaluate(root, out, tuning=False, nested_repeats=False):
         choice = select_parameters(x, y, indices, cfg, 3000)
         report["all_records_refit_choice"] = choice
         config = json.loads((root / "configs/agent_training.json").read_text(encoding="utf-8"))
-        config["description"] = "Post-submission RFF hyperparameter refit on 300 records for new runs"
+        config["description"] = "Historical-library RFF hyperparameter refit on 300 records for new runs"
         config["parameters"].update(physics_rff_gamma=choice["gamma"], physics_ridge=choice["ridge"])
         (out / "refit_config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8", newline="\n")
     with (out / "held_out_predictions.csv").open("w", newline="", encoding="utf-8") as fp:

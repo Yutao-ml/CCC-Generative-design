@@ -224,7 +224,7 @@ class EventTriggeredPhysicsFeedback:
             features=args.physics_rff_features,
             gamma=args.physics_rff_gamma,
             ridge=args.physics_ridge,
-            seed=args.seed + 917,
+            seed=getattr(args, "ensemble_seed", args.seed + 917),
         )
         return cls(surrogate, args, device)
 
@@ -235,6 +235,10 @@ class EventTriggeredPhysicsFeedback:
             self.gain = 0.0
 
     def loss(self, images: torch.Tensor) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
+        if getattr(self.args, "aligned_area", False):
+            # Linear pixel overlap on the solver grid, retaining input derivatives.
+            from .registered import area_tensor
+            images = area_tensor(images)
         fingerprint = differentiable_volume_fingerprint(
             images,
             group_size=self.args.physics_feedback_group_size,
@@ -343,6 +347,13 @@ class EventTriggeredPhysicsFeedback:
             self.gain *= float(self.args.physics_guard_attenuation)
             event, reason = "rollback", "physics risk and realism deteriorated together"
 
+        constant = getattr(self.args, "constant_weight", None)
+        if constant is not None:
+            # All policies use a common first window with zero guidance.
+            self.gain = float(constant) if epoch >= min_epoch else 0.0
+            self.rollback_requested = False
+            save_safe = False
+            event, reason = "constant", "Prespecified comparison weight"
         self.last_event, self.last_reason = event, reason
         row = {
             "epoch": epoch, "event": event, "reason": reason, "feedback_gain": self.gain,

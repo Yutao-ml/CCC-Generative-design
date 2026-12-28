@@ -1,10 +1,10 @@
 # Agent implementation and paired inputs
 
-## Scope and manuscript correspondence
+## Scope
 
-The agent code implements the ensemble-surrogate and feedback mechanisms in Methods 5.6: a bootstrap ridge ensemble with random Fourier features, a differentiable two-channel response penalty, an upper-tail minibatch objective, state-dependent gain control and generator checkpoint protection. `agent_training.py` provides the DME-GAN structural training loop with the feedback term. `agent_feedback.py` contains the response model, smooth section encoding and event controller.
+The agent code implements the ensemble-surrogate and feedback mechanisms in the historical configuration: a bootstrap ridge ensemble with random Fourier features, a differentiable two-channel response penalty, an upper-tail minibatch objective, state-dependent gain control and generator checkpoint protection. `agent_training.py` provides the DME-GAN structural training loop with the feedback term. `agent_feedback.py` contains the response model, smooth section encoding and event controller.
 
-`train_agent.py` starts a new run. The selected epoch-270 inference checkpoint and the existing 500-image release remain unchanged. The manuscript's Fig. 5c reports retrospective controller assessment. `replay_agent_controller.py` recomputes decisions from the supplied state log of a run; its outputs are identified by that input log.
+`train_agent.py` starts a new run. The epoch-270 checkpoint is used for inference. The archived control trace is retrospective. [Paired continuations](matched.md) use a separate, disjoint set of inputs and new finite-element evaluations. `replay_agent_controller.py` recomputes decisions from the supplied state log of a run; its outputs are identified by that input log.
 
 ## Paired response-model inputs
 
@@ -62,4 +62,4 @@ python scripts/train_agent.py --quick --device cpu --initialize-feedback-gain --
 python scripts/replay_agent_controller.py --quick --initialize-feedback-gain --config configs/agent_refit.json --log results/smoke/logs/physics_feedback_log.csv --out results/replay
 ```
 
-The two-epoch check reduces the GAN size and retains all 12 ensemble members with 96 random features. It checks execution and replay consistency. A complete generator experiment requires a separate run without `--quick` and new physical evaluations of generated samples.
+The two-epoch check reduces the GAN size and retains all 12 ensemble members with 96 random features. It checks execution and replay consistency. The [paired continuation experiment](matched.md) uses full-capacity models and independent physical evaluations.

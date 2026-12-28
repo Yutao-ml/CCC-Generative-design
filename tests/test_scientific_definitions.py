@@ -4,6 +4,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+from image_store import image_bytes
 from dmegan_examples.analysis import response_endpoints, classify_responses, check_structure_response_table, mechanical_subset, MECHANICAL_FIELDS
 from dmegan_examples.morphology import microstructure_stats_single
 
@@ -49,7 +51,7 @@ def test_saved_image_collection_has_documented_sizes_and_hashes():
         records = list(csv.DictReader(stream))
     assert Counter(r["group"] for r in records) == {"characterization": 32, "ar": 20, "vae": 20, "diffusion": 20, "gan": 20, "dmegan": 500}
     for record in records:
-        assert hashlib.sha256((ROOT / record["file"]).read_bytes()).hexdigest() == record["sha256"]
+        assert hashlib.sha256(image_bytes(ROOT, record)).hexdigest() == record["sha256"]
 
 
 def test_structure_response_table_uses_matching_record_targets():
@@ -99,14 +101,14 @@ def test_individual_thresholds_and_uncertain_mechanics():
     assert (alternative["electrothermal"], alternative["both"]) == (18, 5)
 
 
-def test_image_population_is_separate_from_inference():
+def test_epoch270_export_and_inference_version():
     import csv
     import json
 
     with (ROOT / "data/image_index.csv").open(encoding="utf-8-sig", newline="") as fp:
         retained = [r for r in csv.DictReader(fp) if r["group"] == "dmegan"]
     assert len(retained) == 500
-    assert {r["source_population"] for r in retained} == {"retained_dmegan_screening_library"}
+    assert {r["source_population"] for r in retained} == {"epoch270_final_export"}
     checkpoint = json.loads((ROOT / "data/metadata.json").read_text("utf-8"))["checkpoint"]
     inference = json.loads((ROOT / "configs/inference.json").read_text("utf-8"))
     assert checkpoint["selected_epoch"] == inference["selected_epoch"] == 270

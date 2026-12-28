@@ -8,5 +8,6 @@
 *.pt -text
 *.png -text
 *.npz -text
+*.zip -text
 *.svg text eol=lf
 *.pt.part[0-9][0-9] -text

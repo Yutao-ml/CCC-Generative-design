@@ -1,6 +1,8 @@
 """Run the released generation, descriptor and candidate-screening examples."""
 from pathlib import Path
 import argparse
+from io import BytesIO
+from image_store import image_bytes
 import csv
 import json
 import sys
@@ -36,7 +38,7 @@ def main():
     index = read_csv(ROOT / "data/image_index.csv")
     for number, record in enumerate(index, 1):
         path = ROOT / record["file"]
-        descriptors.append(dict(group=record["group"], image=path.name, **microstructure_stats_single(load_carbon_field(path))))
+        descriptors.append(dict(group=record["group"], image=path.name, **microstructure_stats_single(load_carbon_field(BytesIO(image_bytes(ROOT, record))))))
         if number % 100 == 0:
             print(f"Calculated image descriptors: {number}/{len(index)}", flush=True)
     means = []

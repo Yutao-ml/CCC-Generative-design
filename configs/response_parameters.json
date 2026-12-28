@@ -1,5 +1,5 @@
 {
-  "source": "Submitted manuscript, Sections 5.5 and 5.7 and Table 3. Mesh dimensions in this configuration describe the reported nominal settings.",
+  "source": "Retained electrothermal and compression configuration. Mesh dimensions specify nominal settings.",
   "domain_um": [
     60,
     60,

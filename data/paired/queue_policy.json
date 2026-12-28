@@ -1,0 +1,14 @@
+{
+  "current_scale": {
+    "limit_A_cm2": 135.0,
+    "positives": 65,
+    "cut_A_cm2": 135.70338797569275,
+    "nominal_miss_fraction": 0.1
+  },
+  "upper_decile": {
+    "limit_A_cm2": 250.2106436002393,
+    "positives": 7,
+    "cut_A_cm2": null,
+    "nominal_miss_fraction": 0.1
+  }
+}

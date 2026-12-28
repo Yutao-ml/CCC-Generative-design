@@ -1,7 +1,7 @@
 Prediction validation | CCC-Generative-design 1.8.0
 
 Scope
-The manuscript configuration and the post-submission refit use the same
+The historical configuration and the historical-library refit use the same
 21 smooth inputs, 12 bootstrap ridge fits, 96 random Fourier features per
 fit and two physical outputs. Only the common gamma and ridge coefficients
 are tuned. No auxiliary prediction model or test-time field calculation

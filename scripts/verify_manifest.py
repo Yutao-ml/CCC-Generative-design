@@ -4,6 +4,7 @@ import argparse
 import csv
 import re
 import tomllib
+from image_store import image_bytes
 import hashlib
 import json
 
@@ -40,9 +41,9 @@ def verify_metadata(root, version):
         raise ValueError("Expected 612 unique image paths")
     for row in rows:
         path = (root / row["file"]).resolve()
-        if not path.is_relative_to(root / "data") or hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
+        if not path.is_relative_to(root / "data") or hashlib.sha256(image_bytes(root, row)).hexdigest() != row["sha256"]:
             raise ValueError(f"Image index mismatch: {row['file']}")
-        if row["group"] == "dmegan" and row["source_population"] != "retained_dmegan_screening_library":
+        if row["group"] == "dmegan" and row["source_population"] != "epoch270_final_export":
             raise ValueError("Unexpected checkpoint attribution in the retained image index")
 
 

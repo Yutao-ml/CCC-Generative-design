@@ -1879,7 +1879,7 @@ def update_top_candidates(top_records: List[Dict[str, object]], record: Dict[str
     return merged[:keep_top_k]
 
 
-PAPER_COMPARISON_COLUMNS = [
+REPORT_COMPARISON_COLUMNS = [
     "comparison_criterion",
     "reference_or_target",
     "description",
@@ -1919,7 +1919,7 @@ def nested_get(mapping: object, keys: Sequence[str], default: object = "") -> ob
     return current
 
 
-def load_paper_template_rows(path: Path) -> List[Dict[str, str]]:
+def load_report_template_rows(path: Path) -> List[Dict[str, str]]:
     if not path.exists():
         return []
     try:
@@ -1928,7 +1928,7 @@ def load_paper_template_rows(path: Path) -> List[Dict[str, str]]:
     except UnicodeDecodeError:
         with path.open("r", encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle))
-    return [{column: str(row.get(column, "")) for column in PAPER_COMPARISON_COLUMNS} for row in rows]
+    return [{column: str(row.get(column, "")) for column in REPORT_COMPARISON_COLUMNS} for row in rows]
 
 
 def write_dict_rows_csv(path: Path, rows: Sequence[Dict[str, object]], fieldnames: Sequence[str]) -> None:
@@ -1940,7 +1940,7 @@ def write_dict_rows_csv(path: Path, rows: Sequence[Dict[str, object]], fieldname
             writer.writerow({key: csv_text(row.get(key, "")) for key in fieldnames})
 
 
-def paper_wgan_value_for_dimension(record: Dict[str, object], args: argparse.Namespace, dimension: str) -> object:
+def report_wgan_value_for_dimension(record: Dict[str, object], args: argparse.Namespace, dimension: str) -> object:
     metrics = record.get("metrics", {})
     details = record.get("selection_details", {})
     train_stats = record.get("train_stats", {})
@@ -1979,7 +1979,7 @@ def paper_wgan_value_for_dimension(record: Dict[str, object], args: argparse.Nam
     return ""
 
 
-def build_candidate_paper_rows(
+def build_candidate_report_rows(
     record: Dict[str, object],
     args: argparse.Namespace,
     template_rows: Sequence[Dict[str, str]],
@@ -2017,7 +2017,7 @@ def build_candidate_paper_rows(
         dimension = row.get("comparison_criterion", "")
         if isinstance(real_micro, dict) and dimension in real_micro:
             row["measured_statistics"] = csv_text(real_micro[dimension])
-        wgan_value = paper_wgan_value_for_dimension(record, args, dimension)
+        wgan_value = report_wgan_value_for_dimension(record, args, dimension)
         if wgan_value != "":
             row["WGAN"] = csv_text(wgan_value)
         row.setdefault("note_1", "")
@@ -2069,7 +2069,7 @@ def build_candidate_paper_rows(
             "note_2": "",
         },
     ]
-    return [{column: row.get(column, "") for column in PAPER_COMPARISON_COLUMNS} for row in [*rows, *extra_rows]]
+    return [{column: row.get(column, "") for column in REPORT_COMPARISON_COLUMNS} for row in [*rows, *extra_rows]]
 
 
 def flatten_candidate_record(record: Dict[str, object], model_best_epoch: int, model_best_score: float) -> Dict[str, object]:
@@ -2131,15 +2131,15 @@ def write_candidate_tables(
     model_best_epoch: int,
     model_best_score: float,
 ) -> None:
-    template_rows = load_paper_template_rows(args.paper_template_csv)
+    template_rows = load_report_template_rows(args.report_template_csv)
     records_with_candidate_dirs = [record for record in all_candidate_records if record.get("top_candidate_dir")]
     for record in records_with_candidate_dirs:
         top_dir_raw = record.get("top_candidate_dir")
         if not top_dir_raw:
             continue
         top_dir = Path(str(top_dir_raw))
-        paper_rows = build_candidate_paper_rows(record, args, template_rows, model_best_epoch, model_best_score)
-        write_dict_rows_csv(top_dir / "candidate_paper_comparison_row.csv", paper_rows, PAPER_COMPARISON_COLUMNS)
+        report_rows = build_candidate_report_rows(record, args, template_rows, model_best_epoch, model_best_score)
+        write_dict_rows_csv(top_dir / "candidate_report_comparison_row.csv", report_rows, REPORT_COMPARISON_COLUMNS)
 
     summary_rows = [flatten_candidate_record(record, model_best_epoch, model_best_score) for record in all_candidate_records]
     if summary_rows:
@@ -2202,8 +2202,8 @@ def write_candidate_tables(
     )
 
 
-PAPER_THREE_COLUMN_COLUMNS = ["comparison_criterion", "reference_or_target", "description", "Measured", "Baseline GAN", "DME-GAN", "note"]
-PAPER_THREE_COLUMN_STACKED_COLUMNS = ["epoch", *PAPER_THREE_COLUMN_COLUMNS]
+REPORT_THREE_COLUMN_COLUMNS = ["comparison_criterion", "reference_or_target", "description", "Measured", "Baseline GAN", "DME-GAN", "note"]
+REPORT_THREE_COLUMN_STACKED_COLUMNS = ["epoch", *REPORT_THREE_COLUMN_COLUMNS]
 PER_IMAGE_SIMILARITY_KEYS = [
     "nearest_ssim",
     "nearest_psnr",
@@ -2212,7 +2212,7 @@ PER_IMAGE_SIMILARITY_KEYS = [
 ]
 PER_IMAGE_STAT_KEYS = [*GAN_TARGET_RANGES.keys(), *PER_IMAGE_SIMILARITY_KEYS]
 PER_IMAGE_LONG_COLUMNS = ["population", "image_index", "image_file", *PER_IMAGE_STAT_KEYS]
-PER_IMAGE_PAPER_COLUMNS = ["comparison_criterion", "reference_or_target", "description", "image_index", "Measured", "Baseline GAN", "DME-GAN", "note"]
+PER_IMAGE_REPORT_COLUMNS = ["comparison_criterion", "reference_or_target", "description", "image_index", "Measured", "Baseline GAN", "DME-GAN", "note"]
 
 
 def load_json_dict(path: Path) -> Dict[str, object]:
@@ -2223,7 +2223,7 @@ def load_json_dict(path: Path) -> Dict[str, object]:
     return payload if isinstance(payload, dict) else {}
 
 
-def load_paper_template_rows_native(path: Path) -> List[Dict[str, str]]:
+def load_report_template_rows_native(path: Path) -> List[Dict[str, str]]:
     if not path.exists():
         return []
     try:
@@ -2248,7 +2248,7 @@ def load_paper_template_rows_native(path: Path) -> List[Dict[str, str]]:
     return normalized
 
 
-def default_paper_template_rows() -> List[Dict[str, str]]:
+def default_report_template_rows() -> List[Dict[str, str]]:
     dimensions = [
         "Measured image count",
         "Image dimensions",
@@ -2279,8 +2279,8 @@ def default_paper_template_rows() -> List[Dict[str, str]]:
     return [{"comparison_criterion": item, "reference_or_target": "", "description": "", "Measured": "", "Baseline GAN": "", "DME-GAN": "", "note": ""} for item in dimensions]
 
 
-def ensure_extra_paper_rows(rows: Sequence[Dict[str, str]]) -> List[Dict[str, str]]:
-    out = [dict(row) for row in rows] if rows else default_paper_template_rows()
+def ensure_extra_report_rows(rows: Sequence[Dict[str, str]]) -> List[Dict[str, str]]:
+    out = [dict(row) for row in rows] if rows else default_report_template_rows()
     existing = {row.get("comparison_criterion", "") for row in out}
     for dimension in ("MS-SSIM-nearest", "binary_mask_ssim_nearest", "Candidate epoch", "Checkpoint selected by the recorded criterion"):
         if dimension not in existing:
@@ -2346,7 +2346,7 @@ def model_metrics_value(
     return ""
 
 
-def original_paper_value(metrics: Dict[str, object], args: argparse.Namespace, dimension: str, num_real: int) -> object:
+def original_report_value(metrics: Dict[str, object], args: argparse.Namespace, dimension: str, num_real: int) -> object:
     real_micro = nested_get(metrics, ["microstructure_real_mean"], {})
     fixed_values = {
         "Measured image count": num_real,
@@ -2362,7 +2362,7 @@ def original_paper_value(metrics: Dict[str, object], args: argparse.Namespace, d
     return ""
 
 
-def build_three_column_paper_rows(
+def build_three_column_report_rows(
     record_or_summary: Dict[str, object],
     args: argparse.Namespace,
     standard_summary: Dict[str, object],
@@ -2370,7 +2370,7 @@ def build_three_column_paper_rows(
     model_best_epoch: int = 0,
     model_best_score: float = float("nan"),
 ) -> List[Dict[str, object]]:
-    rows = ensure_extra_paper_rows(template_rows)
+    rows = ensure_extra_report_rows(template_rows)
     metrics = record_or_summary.get("metrics", {})
     num_real = int(record_or_summary.get("num_real_images", nested_get(record_or_summary, ["data_signature", "count"], 0)) or 0)
     out: List[Dict[str, object]] = []
@@ -2381,7 +2381,7 @@ def build_three_column_paper_rows(
                 "comparison_criterion": dimension,
                 "reference_or_target": row.get("reference_or_target", ""),
                 "description": row.get("description", ""),
-                "Measured": original_paper_value(metrics, args, dimension, num_real),
+                "Measured": original_report_value(metrics, args, dimension, num_real),
                 "Baseline GAN": model_metrics_value(standard_summary, args, dimension),
                 "DME-GAN": model_metrics_value(record_or_summary, args, dimension, model_best_epoch, model_best_score),
                 "note": row.get("note", ""),
@@ -2398,20 +2398,20 @@ def write_three_column_candidate_tables(
     model_best_epoch: int,
     model_best_score: float,
 ) -> None:
-    template_rows = load_paper_template_rows_native(args.paper_template_csv)
+    template_rows = load_report_template_rows_native(args.report_template_csv)
     gan_summary = standard_gan_summary(args)
     stacked_rows: List[Dict[str, object]] = []
     for record in all_candidate_records:
-        rows = build_three_column_paper_rows(record, args, gan_summary, template_rows, model_best_epoch, model_best_score)
+        rows = build_three_column_report_rows(record, args, gan_summary, template_rows, model_best_epoch, model_best_score)
         epoch = int(record.get("epoch", 0) or 0)
         for row in rows:
             stacked_rows.append({"epoch": epoch, **row})
         top_dir_raw = record.get("top_candidate_dir")
         if top_dir_raw:
-            write_dict_rows_csv(Path(str(top_dir_raw)) / "candidate_paper_three_column_comparison.csv", rows, PAPER_THREE_COLUMN_COLUMNS)
+            write_dict_rows_csv(Path(str(top_dir_raw)) / "candidate_report_three_column_comparison.csv", rows, REPORT_THREE_COLUMN_COLUMNS)
 
     if stacked_rows:
-        write_dict_rows_csv(dirs["logs"] / "candidate_paper_three_column_records.csv", stacked_rows, PAPER_THREE_COLUMN_STACKED_COLUMNS)
+        write_dict_rows_csv(dirs["logs"] / "candidate_report_three_column_records.csv", stacked_rows, REPORT_THREE_COLUMN_STACKED_COLUMNS)
 
     selected = next(
         (
@@ -2425,8 +2425,8 @@ def write_three_column_candidate_tables(
     if selected is None and top_records:
         selected = top_records[0]
     if selected is not None:
-        rows = build_three_column_paper_rows(selected, args, gan_summary, template_rows, model_best_epoch, model_best_score)
-        write_dict_rows_csv(dirs["logs"] / "paper_three_column_model_selected_best.csv", rows, PAPER_THREE_COLUMN_COLUMNS)
+        rows = build_three_column_report_rows(selected, args, gan_summary, template_rows, model_best_epoch, model_best_score)
+        write_dict_rows_csv(dirs["logs"] / "report_three_column_model_selected_best.csv", rows, REPORT_THREE_COLUMN_COLUMNS)
 
 
 def generated_image_sort_key(path: Path) -> Tuple[int, str]:
@@ -2556,9 +2556,9 @@ def write_final_evaluation_tables(
     wgan_image_paths: Sequence[str],
 ) -> List[str]:
     saved: List[str] = []
-    template_rows = load_paper_template_rows_native(args.paper_template_csv)
+    template_rows = load_report_template_rows_native(args.report_template_csv)
     gan_summary = standard_gan_summary(args)
-    paper_rows = build_three_column_paper_rows(
+    report_rows = build_three_column_report_rows(
         summary,
         args,
         gan_summary,
@@ -2566,9 +2566,9 @@ def write_final_evaluation_tables(
         int(summary.get("best_candidate_epoch", 0) or 0),
         float(summary.get("best_selection_score", float("nan")) or float("nan")),
     )
-    final_paper_path = dirs["logs"] / "paper_three_column_final500_comparison.csv"
-    write_dict_rows_csv(final_paper_path, paper_rows, PAPER_THREE_COLUMN_COLUMNS)
-    saved.append(str(final_paper_path))
+    final_report_path = dirs["logs"] / "report_three_column_final500_comparison.csv"
+    write_dict_rows_csv(final_report_path, report_rows, REPORT_THREE_COLUMN_COLUMNS)
+    saved.append(str(final_report_path))
 
     gan_arrays, gan_paths = load_generated_arrays_from_dir(args.standard_gan_generated_dir, args.image_size, args.num_generate)
     real_rows = per_image_metric_rows("Measured", real_arrays, [str(path) for path in real_paths], real_arrays, exclude_same_index=True)
@@ -2585,7 +2585,7 @@ def write_final_evaluation_tables(
         "DME-GAN": wgan_rows,
     }
     max_count = max((len(rows) for rows in by_source.values()), default=0)
-    paper_image_rows: List[Dict[str, object]] = []
+    report_image_rows: List[Dict[str, object]] = []
     for metric in PER_IMAGE_STAT_KEYS:
         for image_index in range(1, max_count + 1):
             row = {
@@ -2601,10 +2601,10 @@ def write_final_evaluation_tables(
             for source, rows in by_source.items():
                 if image_index <= len(rows):
                     row[source] = rows[image_index - 1].get(metric, "")
-            paper_image_rows.append(row)
-    paper_image_path = dirs["logs"] / "per_image_metrics_paper_three_columns.csv"
-    write_dict_rows_csv(paper_image_path, paper_image_rows, PER_IMAGE_PAPER_COLUMNS)
-    saved.append(str(paper_image_path))
+            report_image_rows.append(row)
+    report_image_path = dirs["logs"] / "per_image_metrics_report_three_columns.csv"
+    write_dict_rows_csv(report_image_path, report_image_rows, PER_IMAGE_REPORT_COLUMNS)
+    saved.append(str(report_image_path))
     return saved
 
 
@@ -3119,9 +3119,9 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train a WGAN-GP with unified data augmentation and evaluation.")
     parser.add_argument("--data-dir", type=Path, default=here / "data" / "characterization")
     parser.add_argument("--output-dir", type=Path, default=here / f"outputs_{Path(__file__).stem}")
-    parser.add_argument("--paper-template-csv", type=Path, default=here / "results" / "optional_comparison_template.csv")
+    parser.add_argument("--report-template-csv", type=Path, default=here / "results" / "optional_comparison_template.csv")
     parser.add_argument("--image-size", type=int, default=512)
-    parser.set_defaults(paper_template_csv=here / "results" / "optional_comparison_template.csv")
+    parser.set_defaults(report_template_csv=here / "results" / "optional_comparison_template.csv")
     parser.add_argument(
         "--standard-gan-summary-json",
         type=Path,
@@ -3422,6 +3422,11 @@ def train(args: argparse.Namespace) -> Dict[str, object]:
     ).to(device)
     generator.apply(init_dcgan_weights)
     discriminator.apply(init_dcgan_weights)
+    continuation = getattr(args, "continuation", None)
+    if continuation is not None:
+        # Same initialized weights and fresh AdamW states in every branch.
+        generator.load_state_dict(continuation[0], strict=True)
+        discriminator.load_state_dict(continuation[1], strict=True)
 
     optimizer_g = torch.optim.AdamW(
         generator.parameters(),
@@ -3665,7 +3670,8 @@ def train(args: argparse.Namespace) -> Dict[str, object]:
     }
     epoch_topology_error_history: List[Tuple[float, float, float]] = []
 
-    for epoch in range(1, args.epochs + 1):
+    start_epoch = 271 if continuation is not None else 1
+    for epoch in range(start_epoch, args.epochs + 1):
         epoch_start = time.perf_counter()
         if physics_feedback is not None:
             physics_feedback.begin_epoch(epoch, last_stats)
@@ -3762,6 +3768,8 @@ def train(args: argparse.Namespace) -> Dict[str, object]:
         )
 
         for batch_index, batch in enumerate(loader, start=1):
+            if continuation is not None and batch_index > args.control_batches:
+                break
             real_01 = batch.to(device, non_blocking=True)
             real = image_to_gan_range(real_01)
             batch_size = real.size(0)
@@ -4130,6 +4138,12 @@ def train(args: argparse.Namespace) -> Dict[str, object]:
                     f"[{MODEL_NAME}] physics/realism rollback at epoch {epoch}; "
                     f"restored safe generator from epoch {safe['epoch']}."
                 )
+        if continuation is not None:
+            if g_update_count != args.control_batches:
+                raise RuntimeError("Control windows must have the same number of generator steps")
+            if epoch == args.epochs:
+                return {"final_generator": generator.eval(), "final_epoch": epoch}
+            continue
         epoch_topology_error_history.append(
             (
                 float(last_stats["topology_density_error"]),

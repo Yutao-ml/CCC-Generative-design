@@ -1,6 +1,6 @@
 # Validation and figure correspondence
 
-Release 1.8.0 keeps the submitted comparisons separate from the additional simulations. All paths below are relative to the repository root. The [run commands](../README.md#run-the-checks) use the archived numerical exports. [Solver settings](../configs/response_parameters.json) and [material inputs](../data/model_settings/material_parameters.csv) identify the physical model. The original finite-element project files are outside this archive.
+The historical-library checks below remain separate from the [epoch-270 experiments](matched.md). All paths below are relative to the repository root. The [run commands](../README.md#run-the-checks) use the archived numerical exports. [Solver settings](../configs/response_parameters.json) and [material inputs](../data/model_settings/material_parameters.csv) identify the physical model. The original finite-element project files are outside this archive.
 
 ## Agent prediction and feedback
 
@@ -34,7 +34,7 @@ At the study batch size, 12 sections yield three assemblies. The upper tenth rou
 
 ## Fig. 5c and the feedback loop
 
-The [recorded series](../data/validation/replay_budgets.csv) tracks the best rank after 20 to 100 queries in increments of five. The fixed policy leads at 25 and 30. The adaptive policy first reaches 0.0324415 at the recorded budget of 45 and the fixed policy at 60. They finish at the same value. This is a comparison of search progress on archived responses. A change in the distribution of new generator draws would require a separate matched-budget sampling experiment.
+The [recorded series](../data/validation/replay_budgets.csv) tracks the best rank after 20 to 100 queries in increments of five. The fixed policy leads at 25 and 30. The adaptive policy first reaches 0.0324415 at the recorded budget of 45 and the fixed policy at 60. They finish at the same value. This is a comparison of search progress on archived responses. The [paired continuation experiment](matched.md) evaluates new draws with equal output counts and matched update budgets separately.
 
 The [archived event table](../data/validation/replay_events.csv) uses evaluation count as its unique key. The final two budgets share the display epoch 300. These entries describe the historical replay. For example, the event at 30 evaluations records a boost at mean query disagreement 0.356. The released training controller uses a 0.30 cutoff on its own epoch statistic. The event table lacks the full training states and candidate-level query order required to reproduce the original decisions. The 10,000 structural fields and the 300 released response pairs have different roles.
 
@@ -53,7 +53,7 @@ The archived fine discretization uses 40 × 40 × 8 elements. The file `fine_sec
 
 The arrays in `surface_temperatures.npz` use the keys `REF_surface_T_C` and `ET_surface_T_C`. The four frames at z = 0 follow 5, 20, 35 and 50 ms in time, y, x order. The 20 ms frame matches the first registered plane in each case. At 35 ms the surface maxima are 303.79 and 203.09 °C, respectively.
 
-The final row of the table is a post-submission calculation from the archived solutions. Integrate the loaded-face mean voltage relative to ground times imposed current at 0.5 ms output intervals. The electrode area is 1.2 × 10⁻⁹ m². Independently integrate the volume-average Joule source times 7.2 × 10⁻¹⁴ m³. The two energy estimates agree within 9 × 10⁻⁶ in relative terms. The same current pulse delivers less energy to ET. Differences in heating reflect electrical input as well as spatial redistribution.
+The final row of the table is a retrospective calculation from the archived solutions. Integrate the loaded-face mean voltage relative to ground times imposed current at 0.5 ms output intervals. The electrode area is 1.2 × 10⁻⁹ m². Independently integrate the volume-average Joule source times 7.2 × 10⁻¹⁴ m³. The two energy estimates agree within 9 × 10⁻⁶ in relative terms. The same current pulse delivers less energy to ET. Differences in heating reflect electrical input as well as spatial redistribution.
 
 ## Compression
 
@@ -63,7 +63,7 @@ The original rigid-motion constraint allows both faces to move. The magnitude of
 
 Across the original cases, 35 signed differences are nonpositive. The [audit](../scripts/audit_evidence.py) lists all of them. A separate 10% displacement flag in the [screening check](../scripts/audit_screening.py) identifies 37 large absolute displacements. The criteria overlap in 21 cases. A sign reversal cannot be resolved by taking an absolute value. The historical count of 63 modulus passes reproduces the archived calculation, but its interpretation as relative stiffness requires reassessment.
 
-Section 5.7 defines relative displacement. For CM, the archived magnitude of 0.028660 µm gives 2.094 GPa. The two-face difference in the repeat solve is 0.001889 µm, giving 31.769 GPa under that definition. Of the 265 candidates with positive relative shortening, 149 reach this latter value. The other 35 remain unresolved. This calculation identifies a discrepancy between the displacement definition and the historical modulus export. Neither the signed subset nor the fixed-support run establishes a corrected count for the submitted boundary condition.
+Section 5.7 defines relative displacement. For CM, the archived magnitude of 0.028660 µm gives 2.094 GPa. The two-face difference in the repeat solve is 0.001889 µm, giving 31.769 GPa under that definition. Of the 265 candidates with positive relative shortening, 149 reach this latter value. The other 35 remain unresolved. This calculation identifies a discrepancy between the displacement definition and the historical modulus export. Neither the signed subset nor the fixed-support run establishes a corrected count for the original boundary condition.
 
 Fixing the face at x = 0 produces positive shortening in all 302 cases. The largest nominal strain is 0.451%. The apparent moduli are 16.220 GPa for CM and 17.651 GPa for ET. Using CM as the benchmark gives 206 modulus passes among 300 candidates, with zero joint passes. CM denotes a selected benchmark. The changed constraint affects the comparison and these results are reported separately. Global nominal strain cannot establish local linearity or calibrate the low-signal material law.
 
