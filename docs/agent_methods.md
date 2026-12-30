@@ -36,7 +36,7 @@ The Fig. 5c comparison tracks the best risk rank reached during retrospective qu
 
 ## Ordered controller and protection
 
-The controller starts with a warm-up interval. Excessive ensemble disagreement attenuates guidance and writes an evaluation request, subject to a cooldown. When progress stalls, the proportional-integral rule can increase guidance if the morphology guard passes and disagreement is limited. Morphology deterioration reduces guidance. Joint risk and morphology deterioration can request restoration of a safe generator checkpoint. The safe checkpoint includes generator and generator-optimizer states.
+The controller starts with a warm-up interval. Excessive ensemble disagreement attenuates guidance and writes an evaluation request, subject to a cooldown. When progress stalls, the proportional-integral rule can increase guidance if the adversarial training guard passes and disagreement is limited. The guard monitors the training-curve penalty and absolute critic gap. Morphological penalties enter the generator objective separately. The relief branch reduces guidance after a failed guard when higher-priority conditions do not apply. Joint risk and guard deterioration can request restoration of a safe generator checkpoint. The safe checkpoint includes generator and generator-optimizer states.
 
 Parameters and thresholds are recorded in `configs/agent_training.json`. Requests are saved in `physics_oracle_query_queue.csv`; the training entry point uses the supplied fixed response dataset. New response evaluations require separately selected candidate fields and the external simulation workflow. The default entry point does not launch finite-element jobs or replace the response labels.
 

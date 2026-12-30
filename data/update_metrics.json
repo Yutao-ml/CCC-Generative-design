@@ -1,0 +1,32 @@
+{
+  "compression": {
+    "legacy_CM_GPa": 2.093539,
+    "legacy_pass": 63,
+    "relative_CM_GPa": 31.769478,
+    "magnitude_pass": 151,
+    "signed_counts": {
+      "pass": 149,
+      "fail": 116,
+      "review": 35
+    },
+    "joint_pass": 0
+  },
+  "current": {
+    "n": 60,
+    "FE_max_id": "NEW_036",
+    "FE_max_A_cm2": 729.534679,
+    "training_median_MAE_A_cm2": 47.214258,
+    "original": {
+      "R2": 0.03933,
+      "MAE_A_cm2": 54.875891,
+      "top_six_hits": 1,
+      "prediction_at_FE_max_A_cm2": 221.053177
+    },
+    "refit": {
+      "R2": 0.130311,
+      "MAE_A_cm2": 50.737901,
+      "top_six_hits": 2,
+      "prediction_at_FE_max_A_cm2": 266.202179
+    }
+  }
+}

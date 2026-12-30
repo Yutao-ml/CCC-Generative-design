@@ -123,7 +123,7 @@ def test_pending_mechanics_are_missing_and_thermal_values_are_preserved():
             assert row[key] == original[key]
         if original["displacement_to_length_ratio"] > 0.1:
             assert row["role"] == "candidate"
-            assert row["mechanical_status"] == "pending_face_verification"
+            assert row["mechanical_status"] == "legacy_large_displacement"
             assert all(row[k] is None for k in MECHANICAL_FIELDS)
             pending.add(row["record_id"])
         else:

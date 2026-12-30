@@ -115,7 +115,7 @@ def classify_responses(endpoints, *, historical=False):
         item["meets_both_conditions"] = item["meets_electrothermal_condition"] and item["meets_modulus_condition"]
         item["displacement_to_length_ratio"] = item.pop("displacement_to_length_ratio")
         item["scope"] = "historical_screening" if historical else "post_hoc_quality_screen"
-        item["relative_displacement_status"] = "two_face_data_unavailable"
+        item["relative_displacement_status"] = "legacy_single_face_see_data_relative"
         ratio = row["displacement_to_length_ratio"]
         item["displacement_review"] = ("at_or_above_length" if ratio >= 1.0
                                        else "above_10_percent" if ratio > REVIEW_LIMIT else "within_review_limit")
@@ -124,7 +124,7 @@ def classify_responses(endpoints, *, historical=False):
         if historical:
             item["mechanical_status"] = "archived_unverified"
         elif ratio > REVIEW_LIMIT:
-            item["mechanical_status"] = "pending_face_verification"
+            item["mechanical_status"] = "legacy_large_displacement"
             for name in MECHANICAL_FIELDS:
                 item[name] = None
         else:

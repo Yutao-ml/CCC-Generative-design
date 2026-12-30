@@ -299,9 +299,18 @@ class EventTriggeredPhysicsFeedback:
                 and self.gain == 0.0 and math.isfinite(risk) and math.isfinite(uncertainty)):
             self.gain = float(self.args.physics_feedback_initial_gain)
         event, reason = "observe", "risk still improving or controller not eligible"
+        decay_only = getattr(self.args, "decay_only", False)
+        if decay_only and getattr(self.args, "constant_weight", None) is not None:
+            raise ValueError("Choose one comparison schedule")
         if epoch < min_epoch:
             self.gain = 0.0
             event, reason = "warmup", "physics feedback locked before minimum epoch"
+        elif decay_only:
+            # Arm D fixes the next weight by time alone, starting after the common warmup.
+            if epoch == min_epoch:
+                self.gain = float(self.args.physics_feedback_initial_gain)
+            self.gain *= float(self.args.physics_feedback_decay)
+            event, reason = "decay_only", "Geometric decay on a fixed schedule"
         elif (
             math.isfinite(uncertainty)
             and uncertainty > float(self.args.physics_uncertainty_trigger)
@@ -337,7 +346,8 @@ class EventTriggeredPhysicsFeedback:
             save_safe = False
 
         if (
-            epoch >= min_epoch
+            not decay_only
+            and epoch >= min_epoch
             and self.safe_epoch > 0
             and math.isfinite(risk)
             and risk > self.safe_risk * (1.0 + float(self.args.physics_rollback_risk_fraction))

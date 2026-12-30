@@ -54,7 +54,7 @@
   "compression": {
     "pressure_Pa": 1000000.0,
     "loading_length_m": 6e-05,
-    "record_scope": "Archived loaded-face displacement magnitude. A signed two-face export is required to determine relative shortening."
+    "record_scope": "Compare fixed x = 0 with equal opposed pressures at x = 0 and x = 60 um. See data/balance/run.json. The original unbalanced external load with rigid-motion suppression is diagnostic only."
   },
   "material_inputs_SI": {
     "density_kg_m3": [

@@ -1,6 +1,48 @@
 {
   "title": "Example images and retained response data for carbon-ceramic DME-GAN analysis",
-  "version": "1.9.0",
+  "version": "1.15.0",
+  "numerical_update": {
+    "notice": "CORRECTIONS.md",
+    "metrics": "data/update_metrics.json",
+    "check": "scripts/verify_update.py",
+    "compression": "Fixed-face and opposed-pressure screens use signed shortening and condition-specific references. The former one-sided loading with rigid-motion suppression is diagnostic only.",
+    "peak_current": "Recalibrated on the historical fitting set. Extreme-current prediction remains limited. Complete FE results determine final ranks.",
+    "additional_solves_since_1_14_0": 382
+  },
+  "peak_current_validation": {
+    "protocol": "docs/peak_current.md",
+    "replay": "scripts/peak_current.py",
+    "figure": "docs/peak_current.svg",
+    "transfer_inputs": "data/peak_current/T_inputs.npz",
+    "scores": "data/peak_current/scores.csv",
+    "individual_predictions": "data/peak_current/case_ranks.csv",
+    "paired_errors": "data/peak_current/paired_errors.csv",
+    "selection": "adjacent71 was prespecified for S. matched_revised71 was selected after S for a fixed-fit retest on T.",
+    "scope": "Separate structural-input experiment using existing response histories. The original controller retains 21 inputs."
+  },
+  "cohort_s": {
+    "purpose": "Separate comparison of structural inputs for electrothermal prediction",
+    "generator_epoch": 270,
+    "stacks": 2048,
+    "ordered_sections_per_stack": 4,
+    "times_ms": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "primary_fit": "adjacent71",
+    "matched_control": "matched_revised71",
+    "other_controls": [
+      "revised71",
+      "directional72",
+      "original21"
+    ],
+    "scores": "data/cohort_s/scores.csv",
+    "documentation": "docs/cohort_s.md"
+  },
   "language": "en",
   "license": "CC-BY-4.0",
   "contents": {
@@ -19,7 +61,7 @@
     "structural_features": 21
   },
   "selection": "Twenty examples for each comparison model and the final export of 500 images from the selected epoch-270 run. Historical responses remain attached to their own section arrays.",
-  "response_processing": "Original single-face records are retained for historical counts. Paired 1 MPa exports for two support conditions are stored separately in data/validation.",
+  "response_processing": "Primary screen from signed relative face displacement. The historical single-face convention is retained for comparison only.",
   "checkpoint": {
     "selected_epoch": 270,
     "generator_tensor_entries": 64,
@@ -1556,23 +1598,6 @@
     "metadata": "data/agent/metadata.json"
   },
   "response_sources_scope": "SHA-256 of 604 original response exports after the legacy text conversion. Read UTF-8 without a BOM, replace each comment containing a CJK character (U+4E00 through U+9FFF) with \"% Table: retained numerical solver output\", then use LF endings and one final LF. Numerical lines are unchanged. MANIFEST.json covers the distributed files.",
-  "response_quality": {
-    "release_status": "post_hoc_mechanical_review",
-    "interpretation": "docs/data_dictionary.md",
-    "relative_compression_verified": false,
-    "candidate_records": 300,
-    "mechanical_subset_candidates": 263,
-    "pending_mechanical_candidates": 37,
-    "loading_length_um": 60,
-    "review_rule": "abs(displacement_um) / 60 > 0.10",
-    "pending_encoding": "empty CSV fields",
-    "historical_replay": "scripts/audit_screening.py",
-    "generated_by": "scripts/run_examples.py",
-    "derived_outputs": [
-      "response_screening.csv",
-      "mechanical_subset.csv"
-    ]
-  },
   "historical_validation": {
     "development": 300,
     "new_same_library_assemblies": 60,
@@ -1602,5 +1627,58 @@
       "Jmax_20ms_A_cm2",
       "cum_deltaT_Ks"
     ]
+  },
+  "legacy_displacement_flag": {
+    "release_status": "post_hoc_mechanical_review",
+    "interpretation": "docs/data_dictionary.md",
+    "relative_compression_verified": false,
+    "candidate_records": 300,
+    "mechanical_subset_candidates": 263,
+    "pending_mechanical_candidates": 37,
+    "loading_length_um": 60,
+    "review_rule": "abs(displacement_um) / 60 > 0.10",
+    "pending_encoding": "empty CSV fields",
+    "historical_replay": "scripts/audit_screening.py",
+    "generated_by": "scripts/run_examples.py --legacy-screen",
+    "derived_outputs": [
+      "response_screening.csv",
+      "mechanical_subset.csv"
+    ]
+  },
+  "compression_115": {
+    "guide": "docs/balance.md",
+    "primary": "data/balance/supported_screen.csv",
+    "raw": "data/balance/solver_rows.csv",
+    "residuals": "data/balance/residuals.csv",
+    "summary": "data/balance/summary.json",
+    "solver_settings": "data/balance/run.json",
+    "check": "scripts/check_balance.py",
+    "cases": {"balanced": 302, "fixed": 40, "legacy": 40},
+    "scope": "Boundary-dependent linear elastic comparison. Reuses all 302 prior fixed-support measurements."
+  },
+  "response_quality": {
+    "arithmetic": "Two-face absolute difference with a separate signed compression decision",
+    "historical_audit": "data/relative/face_screen.csv",
+    "summary": "data/relative/summary.json",
+    "interpretation": "docs/relative.md",
+    "candidate_records": 300,
+    "pending_direction": 35,
+    "verified_original_support_balance": false,
+    "subset_check": "Reaction totals checked on 40 targeted cases. No physical support was specified for the original single load."
+  },
+  "validation_114": {
+    "transfer": "docs/decisions.md",
+    "directions": "docs/directions.md",
+    "decay": "docs/decay.md",
+    "response_checks": "docs/response_context.md",
+    "additional_FE": {
+      "local_pairs": 20,
+      "repeat_controls": 2,
+      "additional_decay_stacks": 16
+    },
+    "archived_transfer": {
+      "T": 2048,
+      "Z": 8192
+    }
   }
 }

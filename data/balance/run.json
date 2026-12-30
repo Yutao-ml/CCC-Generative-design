@@ -1,0 +1,47 @@
+{
+  "solver": "COMSOL Multiphysics 6.3.0.290",
+  "template_sha256": "a55364afc3e433b35406ca8cc7ee1314b2213e5638bf88bbe47c77b50bba5bda",
+  "driver_sha256": "8019e9d818bde5b0926a6030644947c414f964a84c1f83c814ce8182f501c65d",
+  "input_count": 1208,
+  "ordered_assemblies": 302,
+  "mesh": [
+    12,
+    12,
+    3
+  ],
+  "linear_static": true,
+  "pressure_Pa": 1000000,
+  "legacy": {
+    "pressure_faces": [
+      6
+    ],
+    "fixed_faces": [],
+    "rigid_motion_suppression": true
+  },
+  "fixed": {
+    "pressure_faces": [
+      6
+    ],
+    "fixed_faces": [
+      1
+    ],
+    "rigid_motion_suppression": false
+  },
+  "balanced": {
+    "pressure_faces": [
+      1,
+      6
+    ],
+    "fixed_faces": [],
+    "rigid_motion_suppression": true
+  },
+  "face_1": "x = 0 um",
+  "face_6": "x = 60 um",
+  "moment_origin_um": [
+    0,
+    0,
+    0
+  ],
+  "raw_file": "solver_rows.csv",
+  "source": "Parsed ROW records from batch output, checked against the ordered section digests and the executed class. The reference template and its four interpolation imports per case are required for new solves."
+}

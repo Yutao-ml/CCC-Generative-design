@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="700" viewBox="0 0 1080 700">
+<title>Agreement between two compression screens</title>
+<desc>Each axis is relative to its own CM. 269 of 300 decisions agree. Rings identify 35 extensions under the original constraints.</desc>
+<rect width="1080" height="700" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32.00" y="40.00" text-anchor="start" font-size="29" font-weight="700" fill="#132f43">Compression screening under two loading conditions</text>
+<text x="32.00" y="71.00" text-anchor="start" font-size="17" font-weight="400" fill="#132f43">Each ratio divides the apparent modulus by CM under the same loading and support conditions. A ratio ≥ 1 passes.</text>
+<rect x="98" y="108" width="500" height="500" fill="#f8fbfc" stroke="#93a8b4"/>
+<path d="M112.397 108v500 M98 593.603h500" stroke="#d6e2e8"/>
+<text x="112.40" y="632.00" text-anchor="middle" font-size="15" font-weight="400" fill="#132f43">0.01</text>
+<text x="87.00" y="598.60" text-anchor="end" font-size="15" font-weight="400" fill="#132f43">0.01</text>
+<path d="M179.573 108v500 M98 526.427h500" stroke="#d6e2e8"/>
+<text x="179.57" y="632.00" text-anchor="middle" font-size="15" font-weight="400" fill="#132f43">0.02</text>
+<text x="87.00" y="531.43" text-anchor="end" font-size="15" font-weight="400" fill="#132f43">0.02</text>
+<path d="M268.375 108v500 M98 437.625h500" stroke="#d6e2e8"/>
+<text x="268.37" y="632.00" text-anchor="middle" font-size="15" font-weight="400" fill="#132f43">0.05</text>
+<text x="87.00" y="442.63" text-anchor="end" font-size="15" font-weight="400" fill="#132f43">0.05</text>
+<path d="M335.551 108v500 M98 370.449h500" stroke="#d6e2e8"/>
+<text x="335.55" y="632.00" text-anchor="middle" font-size="15" font-weight="400" fill="#132f43">0.1</text>
+<text x="87.00" y="375.45" text-anchor="end" font-size="15" font-weight="400" fill="#132f43">0.1</text>
+<path d="M402.727 108v500 M98 303.273h500" stroke="#d6e2e8"/>
+<text x="402.73" y="632.00" text-anchor="middle" font-size="15" font-weight="400" fill="#132f43">0.2</text>
+<text x="87.00" y="308.27" text-anchor="end" font-size="15" font-weight="400" fill="#132f43">0.2</text>
+<path d="M491.529 108v500 M98 214.471h500" stroke="#d6e2e8"/>
+<text x="491.53" y="632.00" text-anchor="middle" font-size="15" font-weight="400" fill="#132f43">0.5</text>
+<text x="87.00" y="219.47" text-anchor="end" font-size="15" font-weight="400" fill="#132f43">0.5</text>
+<path d="M558.705 108v500 M98 147.295h500" stroke="#9b440b" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="558.70" y="632.00" text-anchor="middle" font-size="15" font-weight="700" fill="#132f43">1</text>
+<text x="87.00" y="152.30" text-anchor="end" font-size="15" font-weight="700" fill="#132f43">1</text>
+<text x="348.00" y="669.00" text-anchor="middle" font-size="17" font-weight="400" fill="#132f43">Fixed face at x = 0  ·  Modulus / CM (log scale)</text>
+<g transform="translate(28 358) rotate(-90)">
+<text x="0.00" y="0.00" text-anchor="middle" font-size="17" font-weight="400" fill="#132f43">Equal opposing pressures  ·  Modulus / CM (log scale)</text>
+</g>
+<path d="M98 608L598 108" stroke="#617989" stroke-width="1.5" stroke-dasharray="2 4"/>
+<g id="candidates">
+<circle cx="532.446" cy="173.274" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_001 · Fixed 0.76266 · Opposed 0.76487 · Pass neither</title></circle>
+<circle cx="563.190" cy="142.413" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_002 · Fixed 1.0474 · Opposed 1.0517 · Pass both</title></circle>
+<circle cx="562.843" cy="142.807" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_003 · Fixed 1.0436 · Opposed 1.0474 · Pass both</title></circle>
+<circle cx="559.305" cy="146.477" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_004 · Fixed 1.0062 · Opposed 1.0085 · Pass both</title></circle>
+<circle cx="565.138" cy="141.280" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_005 · Fixed 1.0686 · Opposed 1.064 · Pass both</title></circle>
+<circle cx="558.127" cy="150.731" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_006 · Fixed 0.99406 · Opposed 0.96517 · Pass neither</title></circle>
+<circle cx="567.281" cy="139.197" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_007 · Fixed 1.0925 · Opposed 1.0871 · Pass both</title></circle>
+<circle cx="556.742" cy="150.445" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_008 · Fixed 0.97996 · Opposed 0.96802 · Pass neither</title></circle>
+<circle cx="566.156" cy="139.597" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_009 · Fixed 1.0799 · Opposed 1.0827 · Pass both</title></circle>
+<circle cx="564.395" cy="141.424" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_010 · Fixed 1.0605 · Opposed 1.0625 · Pass both</title></circle>
+<circle cx="567.364" cy="138.247" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_011 · Fixed 1.0935 · Opposed 1.0979 · Pass both</title></circle>
+<circle cx="566.198" cy="139.763" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_012 · Fixed 1.0804 · Opposed 1.0808 · Pass both</title></circle>
+<circle cx="559.654" cy="184.958" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SRS_013 · Fixed 1.0098 · Opposed 0.67799 · Pass fixed face only</title></circle>
+<circle cx="561.645" cy="145.543" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_014 · Fixed 1.0308 · Opposed 1.0182 · Pass both</title></circle>
+<circle cx="559.606" cy="146.744" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_015 · Fixed 1.0093 · Opposed 1.0057 · Pass both</title></circle>
+<circle cx="563.456" cy="142.897" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_017 · Fixed 1.0503 · Opposed 1.0464 · Pass both</title></circle>
+<circle cx="561.769" cy="144.292" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_018 · Fixed 1.0321 · Opposed 1.0315 · Pass both</title></circle>
+<circle cx="562.699" cy="143.203" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_019 · Fixed 1.0421 · Opposed 1.0431 · Pass both</title></circle>
+<circle cx="563.062" cy="142.622" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_020 · Fixed 1.046 · Opposed 1.0494 · Pass both</title></circle>
+<circle cx="570.712" cy="135.698" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_021 · Fixed 1.1319 · Opposed 1.1271 · Pass both</title></circle>
+<circle cx="555.514" cy="160.787" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_022 · Fixed 0.96761 · Opposed 0.87004 · Pass neither</title></circle>
+<circle cx="569.856" cy="136.586" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_023 · Fixed 1.1219 · Opposed 1.1168 · Pass both</title></circle>
+<circle cx="540.439" cy="165.458" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_024 · Fixed 0.82823 · Opposed 0.8291 · Pass neither</title></circle>
+<circle cx="553.039" cy="468.252" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_027 · Fixed 0.94322 · Opposed 0.036452 · Pass neither</title></circle>
+<circle cx="558.397" cy="147.143" r="3.2" fill="#8c3687" fill-opacity=".66"><title>SRS_028 · Fixed 0.99684 · Opposed 1.0016 · Pass opposed pressure only</title></circle>
+<circle cx="554.459" cy="152.787" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_029 · Fixed 0.95714 · Opposed 0.94491 · Pass neither</title></circle>
+<circle cx="565.864" cy="142.162" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_030 · Fixed 1.0767 · Opposed 1.0544 · Pass both</title></circle>
+<circle cx="564.420" cy="141.328" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_031 · Fixed 1.0607 · Opposed 1.0635 · Pass both</title></circle>
+<circle cx="564.142" cy="142.468" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_032 · Fixed 1.0577 · Opposed 1.0511 · Pass both</title></circle>
+<circle cx="551.655" cy="154.791" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_033 · Fixed 0.92984 · Opposed 0.92557 · Pass neither</title></circle>
+<circle cx="550.559" cy="156.103" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_034 · Fixed 0.91939 · Opposed 0.91312 · Pass neither</title></circle>
+<circle cx="560.273" cy="147.801" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SRS_035 · Fixed 1.0163 · Opposed 0.9948 · Pass fixed face only</title></circle>
+<circle cx="562.065" cy="143.562" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_036 · Fixed 1.0353 · Opposed 1.0393 · Pass both</title></circle>
+<circle cx="562.125" cy="143.959" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_037 · Fixed 1.0359 · Opposed 1.035 · Pass both</title></circle>
+<circle cx="566.291" cy="140.146" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_038 · Fixed 1.0814 · Opposed 1.0766 · Pass both</title></circle>
+<circle cx="564.757" cy="140.999" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_039 · Fixed 1.0644 · Opposed 1.0671 · Pass both</title></circle>
+<circle cx="564.590" cy="145.688" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_040 · Fixed 1.0626 · Opposed 1.0167 · Pass both</title></circle>
+<circle cx="567.208" cy="140.762" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_041 · Fixed 1.0917 · Opposed 1.0697 · Pass both</title></circle>
+<circle cx="561.747" cy="145.646" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_042 · Fixed 1.0319 · Opposed 1.0172 · Pass both</title></circle>
+<circle cx="558.613" cy="147.750" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_043 · Fixed 0.99905 · Opposed 0.99532 · Pass neither</title></circle>
+<circle cx="561.023" cy="145.762" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_044 · Fixed 1.0242 · Opposed 1.016 · Pass both</title></circle>
+<circle cx="558.229" cy="147.357" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_045 · Fixed 0.9951 · Opposed 0.99936 · Pass neither</title></circle>
+<circle cx="560.544" cy="154.700" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SRS_046 · Fixed 1.0192 · Opposed 0.92645 · Pass fixed face only</title></circle>
+<circle cx="561.777" cy="143.864" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_047 · Fixed 1.0322 · Opposed 1.036 · Pass both</title></circle>
+<circle cx="565.380" cy="140.419" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_048 · Fixed 1.0713 · Opposed 1.0735 · Pass both</title></circle>
+<circle cx="566.916" cy="139.439" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_049 · Fixed 1.0884 · Opposed 1.0844 · Pass both</title></circle>
+<circle cx="569.908" cy="136.819" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_050 · Fixed 1.1225 · Opposed 1.1142 · Pass both</title></circle>
+<circle cx="566.230" cy="139.408" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_052 · Fixed 1.0807 · Opposed 1.0848 · Pass both</title></circle>
+<circle cx="564.148" cy="142.213" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_053 · Fixed 1.0578 · Opposed 1.0538 · Pass both</title></circle>
+<circle cx="565.109" cy="141.536" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_054 · Fixed 1.0683 · Opposed 1.0612 · Pass both</title></circle>
+<circle cx="566.539" cy="141.367" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_055 · Fixed 1.0842 · Opposed 1.0631 · Pass both</title></circle>
+<circle cx="561.580" cy="145.104" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_056 · Fixed 1.0301 · Opposed 1.0229 · Pass both</title></circle>
+<circle cx="564.462" cy="140.918" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_057 · Fixed 1.0612 · Opposed 1.068 · Pass both</title></circle>
+<circle cx="562.809" cy="143.085" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_058 · Fixed 1.0433 · Opposed 1.0444 · Pass both</title></circle>
+<circle cx="562.885" cy="143.604" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_059 · Fixed 1.0441 · Opposed 1.0388 · Pass both</title></circle>
+<circle cx="564.999" cy="141.173" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_060 · Fixed 1.0671 · Opposed 1.0652 · Pass both</title></circle>
+<circle cx="564.408" cy="141.123" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_061 · Fixed 1.0606 · Opposed 1.0658 · Pass both</title></circle>
+<circle cx="562.894" cy="143.605" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_062 · Fixed 1.0442 · Opposed 1.0388 · Pass both</title></circle>
+<circle cx="450.358" cy="254.362" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_063 · Fixed 0.32695 · Opposed 0.33129 · Pass neither</title></circle>
+<circle cx="567.547" cy="139.228" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_064 · Fixed 1.0955 · Opposed 1.0868 · Pass both</title></circle>
+<circle cx="569.704" cy="136.524" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_066 · Fixed 1.1202 · Opposed 1.1176 · Pass both</title></circle>
+<circle cx="563.676" cy="141.974" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_068 · Fixed 1.0526 · Opposed 1.0564 · Pass both</title></circle>
+<circle cx="563.249" cy="142.929" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_070 · Fixed 1.048 · Opposed 1.0461 · Pass both</title></circle>
+<circle cx="561.150" cy="145.240" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_071 · Fixed 1.0255 · Opposed 1.0214 · Pass both</title></circle>
+<circle cx="566.048" cy="139.864" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_072 · Fixed 1.0787 · Opposed 1.0797 · Pass both</title></circle>
+<circle cx="559.614" cy="146.106" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_073 · Fixed 1.0094 · Opposed 1.0123 · Pass both</title></circle>
+<circle cx="563.450" cy="142.855" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_074 · Fixed 1.0502 · Opposed 1.0469 · Pass both</title></circle>
+<circle cx="570.158" cy="136.096" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_075 · Fixed 1.1254 · Opposed 1.1225 · Pass both</title></circle>
+<circle cx="564.184" cy="141.442" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_076 · Fixed 1.0582 · Opposed 1.0623 · Pass both</title></circle>
+<circle cx="563.638" cy="142.127" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_077 · Fixed 1.0522 · Opposed 1.0548 · Pass both</title></circle>
+<circle cx="562.966" cy="143.714" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_078 · Fixed 1.045 · Opposed 1.0376 · Pass both</title></circle>
+<circle cx="559.652" cy="146.247" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_079 · Fixed 1.0098 · Opposed 1.0109 · Pass both</title></circle>
+<circle cx="561.385" cy="153.987" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SRS_080 · Fixed 1.028 · Opposed 0.93329 · Pass fixed face only</title></circle>
+<circle cx="563.067" cy="145.873" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_081 · Fixed 1.046 · Opposed 1.0148 · Pass both</title></circle>
+<circle cx="567.261" cy="139.121" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_082 · Fixed 1.0923 · Opposed 1.088 · Pass both</title></circle>
+<circle cx="559.917" cy="146.151" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_083 · Fixed 1.0126 · Opposed 1.0119 · Pass both</title></circle>
+<circle cx="564.978" cy="140.381" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_084 · Fixed 1.0669 · Opposed 1.074 · Pass both</title></circle>
+<circle cx="559.475" cy="146.472" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_085 · Fixed 1.008 · Opposed 1.0085 · Pass both</title></circle>
+<circle cx="565.401" cy="141.190" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_087 · Fixed 1.0715 · Opposed 1.065 · Pass both</title></circle>
+<circle cx="564.111" cy="143.752" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_088 · Fixed 1.0574 · Opposed 1.0372 · Pass both</title></circle>
+<circle cx="566.967" cy="141.027" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_089 · Fixed 1.089 · Opposed 1.0668 · Pass both</title></circle>
+<circle cx="566.213" cy="139.811" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_090 · Fixed 1.0806 · Opposed 1.0803 · Pass both</title></circle>
+<circle cx="562.171" cy="148.162" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SRS_091 · Fixed 1.0364 · Opposed 0.9911 · Pass fixed face only</title></circle>
+<circle cx="556.872" cy="170.951" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_093 · Fixed 0.98127 · Opposed 0.78342 · Pass neither</title></circle>
+<circle cx="557.981" cy="149.342" r="3.2" fill="#47689d" fill-opacity=".66"><title>SRS_094 · Fixed 0.99256 · Opposed 0.97911 · Pass neither</title></circle>
+<circle cx="563.086" cy="142.784" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_095 · Fixed 1.0463 · Opposed 1.0476 · Pass both</title></circle>
+<circle cx="563.683" cy="142.630" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_096 · Fixed 1.0527 · Opposed 1.0493 · Pass both</title></circle>
+<circle cx="559.048" cy="149.158" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SRS_097 · Fixed 1.0036 · Opposed 0.98097 · Pass fixed face only</title></circle>
+<circle cx="561.569" cy="144.320" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_098 · Fixed 1.03 · Opposed 1.0312 · Pass both</title></circle>
+<circle cx="562.570" cy="144.139" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_099 · Fixed 1.0407 · Opposed 1.0331 · Pass both</title></circle>
+<circle cx="562.294" cy="144.524" r="3.2" fill="#00786d" fill-opacity=".66"><title>SRS_100 · Fixed 1.0377 · Opposed 1.029 · Pass both</title></circle>
+<circle cx="565.599" cy="140.823" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_001 · Fixed 1.0737 · Opposed 1.0691 · Pass both</title></circle>
+<circle cx="555.203" cy="166.366" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_002 · Fixed 0.96451 · Opposed 0.82137 · Pass neither</title></circle>
+<circle cx="562.059" cy="143.914" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_003 · Fixed 1.0352 · Opposed 1.0355 · Pass both</title></circle>
+<circle cx="566.314" cy="139.378" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_004 · Fixed 1.0817 · Opposed 1.0851 · Pass both</title></circle>
+<circle cx="567.468" cy="138.598" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_005 · Fixed 1.0946 · Opposed 1.0939 · Pass both</title></circle>
+<circle cx="560.481" cy="147.507" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_006 · Fixed 1.0185 · Opposed 0.99782 · Pass fixed face only</title></circle>
+<circle cx="563.233" cy="142.422" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_007 · Fixed 1.0478 · Opposed 1.0516 · Pass both</title></circle>
+<circle cx="563.871" cy="142.068" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_008 · Fixed 1.0548 · Opposed 1.0554 · Pass both</title></circle>
+<circle cx="562.939" cy="143.106" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_010 · Fixed 1.0447 · Opposed 1.0442 · Pass both</title></circle>
+<circle cx="564.064" cy="141.777" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_011 · Fixed 1.0569 · Opposed 1.0586 · Pass both</title></circle>
+<circle cx="568.080" cy="139.018" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_013 · Fixed 1.1016 · Opposed 1.0892 · Pass both</title></circle>
+<circle cx="565.325" cy="141.087" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_014 · Fixed 1.0707 · Opposed 1.0662 · Pass both</title></circle>
+<circle cx="561.751" cy="151.059" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_015 · Fixed 1.0319 · Opposed 0.96191 · Pass fixed face only</title></circle>
+<circle cx="564.529" cy="141.763" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_016 · Fixed 1.0619 · Opposed 1.0587 · Pass both</title></circle>
+<circle cx="564.284" cy="142.800" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_017 · Fixed 1.0593 · Opposed 1.0475 · Pass both</title></circle>
+<circle cx="569.456" cy="136.194" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_018 · Fixed 1.1173 · Opposed 1.1214 · Pass both</title></circle>
+<circle cx="555.479" cy="161.938" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_019 · Fixed 0.96727 · Opposed 0.85977 · Pass neither</title></circle>
+<circle cx="562.307" cy="143.562" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_020 · Fixed 1.0379 · Opposed 1.0393 · Pass both</title></circle>
+<circle cx="563.688" cy="142.170" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_021 · Fixed 1.0528 · Opposed 1.0543 · Pass both</title></circle>
+<circle cx="558.736" cy="148.795" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_022 · Fixed 1.0003 · Opposed 0.98464 · Pass fixed face only</title></circle>
+<circle cx="567.544" cy="138.097" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_023 · Fixed 1.0955 · Opposed 1.0996 · Pass both</title></circle>
+<circle cx="556.745" cy="150.270" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_024 · Fixed 0.97999 · Opposed 0.96977 · Pass neither</title></circle>
+<circle cx="563.160" cy="142.430" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_025 · Fixed 1.0471 · Opposed 1.0515 · Pass both</title></circle>
+<circle cx="562.803" cy="159.965" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_026 · Fixed 1.0432 · Opposed 0.87745 · Pass fixed face only</title></circle>
+<circle cx="557.386" cy="184.087" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_027 · Fixed 0.98649 · Opposed 0.68412 · Pass neither</title></circle>
+<circle cx="557.478" cy="148.201" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_028 · Fixed 0.98743 · Opposed 0.9907 · Pass neither</title></circle>
+<circle cx="564.876" cy="141.075" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_029 · Fixed 1.0657 · Opposed 1.0663 · Pass both</title></circle>
+<circle cx="563.484" cy="142.511" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_030 · Fixed 1.0506 · Opposed 1.0506 · Pass both</title></circle>
+<circle cx="563.389" cy="142.240" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_031 · Fixed 1.0495 · Opposed 1.0536 · Pass both</title></circle>
+<circle cx="558.618" cy="148.188" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_033 · Fixed 0.9991 · Opposed 0.99083 · Pass neither</title></circle>
+<circle cx="565.391" cy="140.723" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_034 · Fixed 1.0714 · Opposed 1.0702 · Pass both</title></circle>
+<circle cx="564.640" cy="141.586" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_035 · Fixed 1.0632 · Opposed 1.0607 · Pass both</title></circle>
+<circle cx="569.451" cy="137.977" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_036 · Fixed 1.1173 · Opposed 1.1009 · Pass both</title></circle>
+<circle cx="566.809" cy="139.153" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_037 · Fixed 1.0872 · Opposed 1.0877 · Pass both</title></circle>
+<circle cx="553.483" cy="159.057" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_039 · Fixed 0.94755 · Opposed 0.88572 · Pass neither</title></circle>
+<circle cx="565.460" cy="140.504" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_040 · Fixed 1.0722 · Opposed 1.0726 · Pass both</title></circle>
+<circle cx="567.517" cy="138.215" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_041 · Fixed 1.0952 · Opposed 1.0982 · Pass both</title></circle>
+<circle cx="553.433" cy="153.054" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_042 · Fixed 0.94706 · Opposed 0.94232 · Pass neither</title></circle>
+<circle cx="565.822" cy="146.610" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_044 · Fixed 1.0762 · Opposed 1.0071 · Pass both</title></circle>
+<circle cx="562.070" cy="323.864" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_046 · Fixed 1.0353 · Opposed 0.16172 · Pass fixed face only</title></circle>
+<circle cx="564.599" cy="141.110" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_047 · Fixed 1.0627 · Opposed 1.0659 · Pass both</title></circle>
+<circle cx="554.265" cy="151.899" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_048 · Fixed 0.95522 · Opposed 0.95361 · Pass neither</title></circle>
+<circle cx="564.355" cy="143.042" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_049 · Fixed 1.06 · Opposed 1.0449 · Pass both</title></circle>
+<circle cx="562.227" cy="143.720" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_050 · Fixed 1.037 · Opposed 1.0376 · Pass both</title></circle>
+<circle cx="568.302" cy="138.225" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_051 · Fixed 1.1041 · Opposed 1.0981 · Pass both</title></circle>
+<circle cx="562.260" cy="144.433" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_053 · Fixed 1.0374 · Opposed 1.03 · Pass both</title></circle>
+<circle cx="542.947" cy="164.357" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_054 · Fixed 0.84994 · Opposed 0.83858 · Pass neither</title></circle>
+<circle cx="560.742" cy="145.937" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_056 · Fixed 1.0213 · Opposed 1.0141 · Pass both</title></circle>
+<circle cx="565.497" cy="140.318" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_057 · Fixed 1.0726 · Opposed 1.0747 · Pass both</title></circle>
+<circle cx="564.310" cy="142.120" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_058 · Fixed 1.0595 · Opposed 1.0548 · Pass both</title></circle>
+<circle cx="566.402" cy="139.949" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_059 · Fixed 1.0827 · Opposed 1.0787 · Pass both</title></circle>
+<circle cx="563.637" cy="143.201" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_060 · Fixed 1.0522 · Opposed 1.0432 · Pass both</title></circle>
+<circle cx="558.932" cy="151.906" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_061 · Fixed 1.0023 · Opposed 0.95354 · Pass fixed face only</title></circle>
+<circle cx="560.636" cy="145.482" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_062 · Fixed 1.0201 · Opposed 1.0189 · Pass both</title></circle>
+<circle cx="562.073" cy="147.051" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_063 · Fixed 1.0354 · Opposed 1.0025 · Pass both</title></circle>
+<circle cx="562.231" cy="143.634" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_064 · Fixed 1.0371 · Opposed 1.0385 · Pass both</title></circle>
+<circle cx="547.380" cy="158.656" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_066 · Fixed 0.88972 · Opposed 0.88939 · Pass neither</title></circle>
+<circle cx="562.145" cy="342.693" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_068 · Fixed 1.0361 · Opposed 0.13316 · Pass fixed face only</title></circle>
+<circle cx="554.233" cy="152.666" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_069 · Fixed 0.95491 · Opposed 0.94609 · Pass neither</title></circle>
+<circle cx="560.721" cy="145.062" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_070 · Fixed 1.021 · Opposed 1.0233 · Pass both</title></circle>
+<circle cx="558.307" cy="152.561" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_071 · Fixed 0.9959 · Opposed 0.94711 · Pass neither</title></circle>
+<circle cx="557.632" cy="149.500" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_072 · Fixed 0.989 · Opposed 0.9775 · Pass neither</title></circle>
+<circle cx="564.613" cy="142.296" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_073 · Fixed 1.0629 · Opposed 1.0529 · Pass both</title></circle>
+<circle cx="554.785" cy="428.605" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_074 · Fixed 0.96037 · Opposed 0.054877 · Pass neither</title></circle>
+<circle cx="562.446" cy="144.042" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_075 · Fixed 1.0394 · Opposed 1.0341 · Pass both</title></circle>
+<circle cx="478.722" cy="226.619" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_076 · Fixed 0.43811 · Opposed 0.4411 · Pass neither</title></circle>
+<circle cx="563.330" cy="142.817" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_077 · Fixed 1.0489 · Opposed 1.0473 · Pass both</title></circle>
+<circle cx="559.498" cy="182.168" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_079 · Fixed 1.0082 · Opposed 0.69779 · Pass fixed face only</title></circle>
+<circle cx="560.458" cy="145.886" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_080 · Fixed 1.0183 · Opposed 1.0146 · Pass both</title></circle>
+<circle cx="562.735" cy="143.921" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_081 · Fixed 1.0425 · Opposed 1.0354 · Pass both</title></circle>
+<circle cx="557.455" cy="159.816" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_082 · Fixed 0.98719 · Opposed 0.87881 · Pass neither</title></circle>
+<circle cx="557.251" cy="149.626" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_083 · Fixed 0.98511 · Opposed 0.97624 · Pass neither</title></circle>
+<circle cx="563.458" cy="143.329" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_084 · Fixed 1.0503 · Opposed 1.0418 · Pass both</title></circle>
+<circle cx="565.534" cy="139.624" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_085 · Fixed 1.073 · Opposed 1.0824 · Pass both</title></circle>
+<circle cx="557.467" cy="149.310" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_086 · Fixed 0.98731 · Opposed 0.97943 · Pass neither</title></circle>
+<circle cx="554.817" cy="153.574" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_088 · Fixed 0.96068 · Opposed 0.93727 · Pass neither</title></circle>
+<circle cx="560.835" cy="144.702" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_089 · Fixed 1.0222 · Opposed 1.0271 · Pass both</title></circle>
+<circle cx="558.486" cy="149.097" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_090 · Fixed 0.99775 · Opposed 0.98158 · Pass neither</title></circle>
+<circle cx="561.927" cy="150.170" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_091 · Fixed 1.0338 · Opposed 0.97077 · Pass fixed face only</title></circle>
+<circle cx="567.690" cy="138.437" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_093 · Fixed 1.0972 · Opposed 1.0957 · Pass both</title></circle>
+<circle cx="562.172" cy="143.556" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_094 · Fixed 1.0364 · Opposed 1.0393 · Pass both</title></circle>
+<circle cx="552.577" cy="463.699" r="3.2" fill="#47689d" fill-opacity=".66"><title>STR_096 · Fixed 0.93873 · Opposed 0.038206 · Pass neither</title></circle>
+<circle cx="566.447" cy="139.400" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_097 · Fixed 1.0832 · Opposed 1.0849 · Pass both</title></circle>
+<circle cx="565.640" cy="140.465" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_098 · Fixed 1.0742 · Opposed 1.073 · Pass both</title></circle>
+<circle cx="560.003" cy="149.415" r="3.2" fill="#b64b08" fill-opacity=".66"><title>STR_099 · Fixed 1.0135 · Opposed 0.97837 · Pass fixed face only</title></circle>
+<circle cx="564.627" cy="141.238" r="3.2" fill="#00786d" fill-opacity=".66"><title>STR_100 · Fixed 1.063 · Opposed 1.0645 · Pass both</title></circle>
+<circle cx="559.789" cy="155.441" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_001 · Fixed 1.0113 · Opposed 0.91939 · Pass fixed face only</title></circle>
+<circle cx="556.750" cy="151.056" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_002 · Fixed 0.98003 · Opposed 0.96194 · Pass neither</title></circle>
+<circle cx="549.506" cy="156.865" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_003 · Fixed 0.90945 · Opposed 0.90598 · Pass neither</title></circle>
+<circle cx="556.561" cy="182.877" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_004 · Fixed 0.97812 · Opposed 0.69271 · Pass neither</title></circle>
+<circle cx="553.771" cy="152.604" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_005 · Fixed 0.95036 · Opposed 0.9467 · Pass neither</title></circle>
+<circle cx="561.186" cy="144.940" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_006 · Fixed 1.0259 · Opposed 1.0246 · Pass both</title></circle>
+<circle cx="568.417" cy="139.076" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_007 · Fixed 1.1054 · Opposed 1.0885 · Pass both</title></circle>
+<circle cx="557.338" cy="149.629" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_008 · Fixed 0.986 · Opposed 0.97621 · Pass neither</title></circle>
+<circle cx="524.385" cy="520.415" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_009 · Fixed 0.70179 · Opposed 0.02128 · Pass neither</title></circle>
+<circle cx="562.251" cy="143.939" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_010 · Fixed 1.0373 · Opposed 1.0352 · Pass both</title></circle>
+<circle cx="565.273" cy="142.079" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_011 · Fixed 1.0701 · Opposed 1.0553 · Pass both</title></circle>
+<circle cx="569.561" cy="136.516" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_012 · Fixed 1.1185 · Opposed 1.1176 · Pass both</title></circle>
+<circle cx="208.032" cy="498.416" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_013 · Fixed 0.026826 · Opposed 0.026703 · Pass neither</title></circle>
+<circle cx="569.759" cy="137.198" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_014 · Fixed 1.1208 · Opposed 1.1098 · Pass both</title></circle>
+<circle cx="543.534" cy="307.255" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_015 · Fixed 0.8551 · Opposed 0.19195 · Pass neither</title></circle>
+<circle cx="564.610" cy="142.005" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_016 · Fixed 1.0628 · Opposed 1.0561 · Pass both</title></circle>
+<circle cx="562.679" cy="143.725" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_017 · Fixed 1.0419 · Opposed 1.0375 · Pass both</title></circle>
+<circle cx="565.569" cy="141.631" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_018 · Fixed 1.0734 · Opposed 1.0602 · Pass both</title></circle>
+<circle cx="564.694" cy="142.699" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_019 · Fixed 1.0638 · Opposed 1.0486 · Pass both</title></circle>
+<circle cx="569.715" cy="136.593" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_020 · Fixed 1.1203 · Opposed 1.1168 · Pass both</title></circle>
+<circle cx="564.627" cy="141.445" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_021 · Fixed 1.063 · Opposed 1.0622 · Pass both</title></circle>
+<circle cx="570.272" cy="137.166" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_022 · Fixed 1.1268 · Opposed 1.1102 · Pass both</title></circle>
+<circle cx="561.045" cy="145.714" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_023 · Fixed 1.0244 · Opposed 1.0165 · Pass both</title></circle>
+<circle cx="568.122" cy="137.811" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_024 · Fixed 1.1021 · Opposed 1.1028 · Pass both</title></circle>
+<circle cx="564.533" cy="142.228" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_025 · Fixed 1.062 · Opposed 1.0537 · Pass both</title></circle>
+<circle cx="560.741" cy="145.541" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_026 · Fixed 1.0212 · Opposed 1.0183 · Pass both</title></circle>
+<circle cx="563.527" cy="141.782" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_027 · Fixed 1.051 · Opposed 1.0585 · Pass both</title></circle>
+<circle cx="565.985" cy="140.261" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_028 · Fixed 1.078 · Opposed 1.0753 · Pass both</title></circle>
+<circle cx="561.664" cy="286.050" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_029 · Fixed 1.031 · Opposed 0.2389 · Pass fixed face only</title></circle>
+<circle cx="562.996" cy="142.488" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_030 · Fixed 1.0453 · Opposed 1.0509 · Pass both</title></circle>
+<circle cx="566.908" cy="139.973" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_031 · Fixed 1.0883 · Opposed 1.0785 · Pass both</title></circle>
+<circle cx="562.650" cy="142.744" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_032 · Fixed 1.0416 · Opposed 1.0481 · Pass both</title></circle>
+<circle cx="564.211" cy="141.261" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_033 · Fixed 1.0585 · Opposed 1.0642 · Pass both</title></circle>
+<circle cx="564.913" cy="141.386" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_034 · Fixed 1.0662 · Opposed 1.0629 · Pass both</title></circle>
+<circle cx="560.203" cy="285.634" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_035 · Fixed 1.0156 · Opposed 0.23992 · Pass fixed face only</title></circle>
+<circle cx="561.359" cy="144.210" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_036 · Fixed 1.0278 · Opposed 1.0323 · Pass both</title></circle>
+<circle cx="560.767" cy="147.322" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_037 · Fixed 1.0215 · Opposed 0.99973 · Pass fixed face only</title></circle>
+<circle cx="564.303" cy="148.791" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_038 · Fixed 1.0595 · Opposed 0.98469 · Pass fixed face only</title></circle>
+<circle cx="562.148" cy="143.640" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_039 · Fixed 1.0362 · Opposed 1.0384 · Pass both</title></circle>
+<circle cx="563.083" cy="142.444" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_040 · Fixed 1.0462 · Opposed 1.0513 · Pass both</title></circle>
+<circle cx="562.316" cy="143.788" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_041 · Fixed 1.038 · Opposed 1.0368 · Pass both</title></circle>
+<circle cx="560.671" cy="147.463" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_042 · Fixed 1.0205 · Opposed 0.99828 · Pass fixed face only</title></circle>
+<circle cx="562.840" cy="143.189" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_043 · Fixed 1.0436 · Opposed 1.0433 · Pass both</title></circle>
+<circle cx="518.010" cy="442.170" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_044 · Fixed 0.65711 · Opposed 0.047709 · Pass neither</title></circle>
+<circle cx="564.268" cy="141.937" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_045 · Fixed 1.0591 · Opposed 1.0568 · Pass both</title></circle>
+<circle cx="565.740" cy="139.743" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_046 · Fixed 1.0753 · Opposed 1.081 · Pass both</title></circle>
+<circle cx="547.095" cy="481.450" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_047 · Fixed 0.88711 · Opposed 0.031811 · Pass neither</title></circle>
+<circle cx="559.791" cy="147.540" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_048 · Fixed 1.0113 · Opposed 0.99748 · Pass fixed face only</title></circle>
+<circle cx="562.635" cy="143.407" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_049 · Fixed 1.0414 · Opposed 1.0409 · Pass both</title></circle>
+<circle cx="565.391" cy="140.622" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_050 · Fixed 1.0714 · Opposed 1.0713 · Pass both</title></circle>
+<circle cx="565.123" cy="140.604" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_051 · Fixed 1.0685 · Opposed 1.0715 · Pass both</title></circle>
+<circle cx="550.185" cy="410.149" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_052 · Fixed 0.91585 · Opposed 0.066389 · Pass neither</title></circle>
+<circle cx="565.116" cy="141.166" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_053 · Fixed 1.0684 · Opposed 1.0653 · Pass both</title></circle>
+<circle cx="562.952" cy="142.958" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_054 · Fixed 1.0448 · Opposed 1.0458 · Pass both</title></circle>
+<circle cx="559.508" cy="148.703" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_055 · Fixed 1.0083 · Opposed 0.98558 · Pass fixed face only</title></circle>
+<circle cx="562.228" cy="143.544" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_056 · Fixed 1.037 · Opposed 1.0395 · Pass both</title></circle>
+<circle cx="564.424" cy="142.951" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_057 · Fixed 1.0608 · Opposed 1.0458 · Pass both</title></circle>
+<circle cx="565.158" cy="140.645" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_058 · Fixed 1.0689 · Opposed 1.071 · Pass both</title></circle>
+<circle cx="562.304" cy="143.141" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_059 · Fixed 1.0378 · Opposed 1.0438 · Pass both</title></circle>
+<circle cx="565.997" cy="148.400" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_060 · Fixed 1.0782 · Opposed 0.98867 · Pass fixed face only</title></circle>
+<circle cx="559.003" cy="151.125" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_061 · Fixed 1.0031 · Opposed 0.96125 · Pass fixed face only</title></circle>
+<circle cx="505.286" cy="201.410" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_062 · Fixed 0.57626 · Opposed 0.57214 · Pass neither</title></circle>
+<circle cx="557.946" cy="295.916" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_064 · Fixed 0.99221 · Opposed 0.21577 · Pass neither</title></circle>
+<circle cx="561.089" cy="147.774" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_065 · Fixed 1.0249 · Opposed 0.99507 · Pass fixed face only</title></circle>
+<circle cx="560.464" cy="145.582" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_067 · Fixed 1.0183 · Opposed 1.0178 · Pass both</title></circle>
+<circle cx="563.134" cy="142.802" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_068 · Fixed 1.0468 · Opposed 1.0475 · Pass both</title></circle>
+<circle cx="561.624" cy="144.350" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_069 · Fixed 1.0306 · Opposed 1.0309 · Pass both</title></circle>
+<circle cx="562.004" cy="144.079" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_070 · Fixed 1.0346 · Opposed 1.0337 · Pass both</title></circle>
+<circle cx="540.314" cy="170.341" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_071 · Fixed 0.82716 · Opposed 0.78836 · Pass neither</title></circle>
+<circle cx="563.202" cy="142.539" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_072 · Fixed 1.0475 · Opposed 1.0503 · Pass both</title></circle>
+<circle cx="562.938" cy="142.347" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_073 · Fixed 1.0447 · Opposed 1.0524 · Pass both</title></circle>
+<circle cx="528.287" cy="177.006" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_075 · Fixed 0.73062 · Opposed 0.73597 · Pass neither</title></circle>
+<circle cx="561.583" cy="144.030" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_076 · Fixed 1.0301 · Opposed 1.0343 · Pass both</title></circle>
+<circle cx="558.745" cy="147.665" r="3.2" fill="#b64b08" fill-opacity=".66"><title>SYS_078 · Fixed 1.0004 · Opposed 0.9962 · Pass fixed face only</title></circle>
+<circle cx="559.934" cy="145.726" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_079 · Fixed 1.0128 · Opposed 1.0163 · Pass both</title></circle>
+<circle cx="553.619" cy="152.232" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_080 · Fixed 0.94888 · Opposed 0.95034 · Pass neither</title></circle>
+<circle cx="558.043" cy="175.427" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_083 · Fixed 0.9932 · Opposed 0.74806 · Pass neither</title></circle>
+<circle cx="561.888" cy="143.948" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_084 · Fixed 1.0334 · Opposed 1.0351 · Pass both</title></circle>
+<circle cx="563.243" cy="144.834" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_086 · Fixed 1.0479 · Opposed 1.0257 · Pass both</title></circle>
+<circle cx="556.381" cy="290.937" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_088 · Fixed 0.97631 · Opposed 0.22715 · Pass neither</title></circle>
+<circle cx="557.172" cy="169.249" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_091 · Fixed 0.98431 · Opposed 0.7973 · Pass neither</title></circle>
+<circle cx="558.916" cy="146.619" r="3.2" fill="#00786d" fill-opacity=".66"><title>SYS_092 · Fixed 1.0022 · Opposed 1.007 · Pass both</title></circle>
+<circle cx="552.273" cy="173.384" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_093 · Fixed 0.93579 · Opposed 0.76399 · Pass neither</title></circle>
+<circle cx="499.903" cy="411.999" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_095 · Fixed 0.54513 · Opposed 0.065134 · Pass neither</title></circle>
+<circle cx="325.503" cy="472.519" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_096 · Fixed 0.090152 · Opposed 0.034882 · Pass neither</title></circle>
+<circle cx="554.115" cy="240.518" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_098 · Fixed 0.95375 · Opposed 0.38217 · Pass neither</title></circle>
+<circle cx="213.662" cy="506.835" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_099 · Fixed 0.028431 · Opposed 0.024481 · Pass neither</title></circle>
+<circle cx="340.596" cy="591.959" r="3.2" fill="#47689d" fill-opacity=".66"><title>SYS_100 · Fixed 0.10534 · Opposed 0.010171 · Pass neither</title></circle>
+<circle cx="358.124" cy="346.201" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SRS_016 · Fixed 0.12623 · Opposed 0.12843 · Pass neither · Historical extension</title></circle>
+<circle cx="142.795" cy="565.933" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SRS_025 · Fixed 0.013684 · Opposed 0.013304 · Pass neither · Historical extension</title></circle>
+<circle cx="560.932" cy="386.621" r="4.7" fill="#b64b08" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SRS_026 · Fixed 1.0232 · Opposed 0.084631 · Pass fixed face only · Historical extension</title></circle>
+<circle cx="556.699" cy="150.578" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SRS_051 · Fixed 0.97952 · Opposed 0.9667 · Pass neither · Historical extension</title></circle>
+<circle cx="295.268" cy="413.461" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SRS_065 · Fixed 0.065991 · Opposed 0.064159 · Pass neither · Historical extension</title></circle>
+<circle cx="562.211" cy="175.881" r="4.7" fill="#b64b08" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SRS_067 · Fixed 1.0368 · Opposed 0.74456 · Pass fixed face only · Historical extension</title></circle>
+<circle cx="308.428" cy="397.659" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SRS_069 · Fixed 0.075589 · Opposed 0.075521 · Pass neither · Historical extension</title></circle>
+<circle cx="562.876" cy="142.469" r="4.7" fill="#00786d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SRS_086 · Fixed 1.044 · Opposed 1.0511 · Pass both · Historical extension</title></circle>
+<circle cx="320.305" cy="472.113" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SRS_092 · Fixed 0.085444 · Opposed 0.035029 · Pass neither · Historical extension</title></circle>
+<circle cx="323.876" cy="381.032" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_009 · Fixed 0.088651 · Opposed 0.089656 · Pass neither · Historical extension</title></circle>
+<circle cx="540.212" cy="170.704" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_012 · Fixed 0.82629 · Opposed 0.78542 · Pass neither · Historical extension</title></circle>
+<circle cx="304.097" cy="400.175" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_032 · Fixed 0.072285 · Opposed 0.073586 · Pass neither · Historical extension</title></circle>
+<circle cx="303.070" cy="401.238" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_038 · Fixed 0.071523 · Opposed 0.072783 · Pass neither · Historical extension</title></circle>
+<circle cx="507.724" cy="197.758" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_043 · Fixed 0.59094 · Opposed 0.59411 · Pass neither · Historical extension</title></circle>
+<circle cx="308.342" cy="397.584" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_045 · Fixed 0.075522 · Opposed 0.075579 · Pass neither · Historical extension</title></circle>
+<circle cx="419.265" cy="285.300" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_052 · Fixed 0.23722 · Opposed 0.24075 · Pass neither · Historical extension</title></circle>
+<circle cx="328.484" cy="375.843" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_055 · Fixed 0.092968 · Opposed 0.094587 · Pass neither · Historical extension</title></circle>
+<circle cx="329.438" cy="375.035" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_065 · Fixed 0.093888 · Opposed 0.095379 · Pass neither · Historical extension</title></circle>
+<circle cx="209.909" cy="494.285" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_067 · Fixed 0.027351 · Opposed 0.027865 · Pass neither · Historical extension</title></circle>
+<circle cx="406.042" cy="298.528" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_078 · Fixed 0.20696 · Opposed 0.21004 · Pass neither · Historical extension</title></circle>
+<circle cx="531.619" cy="174.651" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_087 · Fixed 0.75618 · Opposed 0.75407 · Pass neither · Historical extension</title></circle>
+<circle cx="556.279" cy="149.584" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_092 · Fixed 0.97528 · Opposed 0.97666 · Pass neither · Historical extension</title></circle>
+<circle cx="198.647" cy="505.507" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>STR_095 · Fixed 0.02435 · Opposed 0.024819 · Pass neither · Historical extension</title></circle>
+<circle cx="537.301" cy="168.121" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_063 · Fixed 0.80184 · Opposed 0.80663 · Pass neither · Historical extension</title></circle>
+<circle cx="290.062" cy="414.128" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_066 · Fixed 0.06254 · Opposed 0.063719 · Pass neither · Historical extension</title></circle>
+<circle cx="552.276" cy="153.313" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_074 · Fixed 0.93582 · Opposed 0.9398 · Pass neither · Historical extension</title></circle>
+<circle cx="442.039" cy="262.940" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_077 · Fixed 0.30005 · Opposed 0.30323 · Pass neither · Historical extension</title></circle>
+<circle cx="544.677" cy="160.732" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_081 · Fixed 0.86525 · Opposed 0.87054 · Pass neither · Historical extension</title></circle>
+<circle cx="499.489" cy="209.408" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_082 · Fixed 0.5428 · Opposed 0.52682 · Pass neither · Historical extension</title></circle>
+<circle cx="503.525" cy="201.556" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_085 · Fixed 0.56588 · Opposed 0.57128 · Pass neither · Historical extension</title></circle>
+<circle cx="536.164" cy="172.148" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_087 · Fixed 0.79248 · Opposed 0.77381 · Pass neither · Historical extension</title></circle>
+<circle cx="350.379" cy="353.925" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_089 · Fixed 0.11653 · Opposed 0.11859 · Pass neither · Historical extension</title></circle>
+<circle cx="242.880" cy="508.130" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_090 · Fixed 0.038435 · Opposed 0.024156 · Pass neither · Historical extension</title></circle>
+<circle cx="293.300" cy="413.870" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_094 · Fixed 0.064665 · Opposed 0.063889 · Pass neither · Historical extension</title></circle>
+<circle cx="254.216" cy="461.814" r="4.7" fill="#47689d" fill-opacity=".66" stroke="#15283f" stroke-width="1.4"><title>SYS_097 · Fixed 0.043204 · Opposed 0.038956 · Pass neither · Historical extension</title></circle>
+</g>
+<text x="646.00" y="132.00" text-anchor="start" font-size="22" font-weight="700" fill="#132f43">Paired modulus decisions</text>
+<text x="1046.00" y="132.00" text-anchor="end" font-size="16" font-weight="700" fill="#132f43">Count</text>
+<rect x="646" y="166" width="14" height="14" fill="#00786d"/>
+<text x="674.00" y="179.00" text-anchor="start" font-size="18" font-weight="400" fill="#132f43">Pass both</text>
+<text x="1046.00" y="179.00" text-anchor="end" font-size="19" font-weight="700" fill="#132f43">176</text>
+<rect x="646" y="210" width="14" height="14" fill="#b64b08"/>
+<text x="674.00" y="223.00" text-anchor="start" font-size="18" font-weight="400" fill="#132f43">Pass fixed face only</text>
+<text x="1046.00" y="223.00" text-anchor="end" font-size="19" font-weight="700" fill="#132f43">30</text>
+<rect x="646" y="254" width="14" height="14" fill="#8c3687"/>
+<text x="674.00" y="267.00" text-anchor="start" font-size="18" font-weight="400" fill="#132f43">Pass opposed pressure only</text>
+<text x="1046.00" y="267.00" text-anchor="end" font-size="19" font-weight="700" fill="#132f43">1</text>
+<rect x="646" y="298" width="14" height="14" fill="#47689d"/>
+<text x="674.00" y="311.00" text-anchor="start" font-size="18" font-weight="400" fill="#132f43">Pass neither</text>
+<text x="1046.00" y="311.00" text-anchor="end" font-size="19" font-weight="700" fill="#132f43">93</text>
+<path d="M646 335h400M646 459h400" stroke="#cad8df"/>
+<text x="646.00" y="373.00" text-anchor="start" font-size="23" font-weight="700" fill="#132f43">269 of 300 decisions agree</text>
+<text x="646.00" y="406.00" text-anchor="start" font-size="17" font-weight="400" fill="#132f43">31 candidates change classification when</text>
+<text x="646.00" y="430.00" text-anchor="start" font-size="17" font-weight="400" fill="#132f43">the loading and support conditions change.</text>
+<path d="M646 492h34" stroke="#9b440b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="693.00" y="497.00" text-anchor="start" font-size="16" font-weight="400" fill="#132f43">CM thresholds</text>
+<path d="M646 526h34" stroke="#617989" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="693.00" y="531.00" text-anchor="start" font-size="16" font-weight="400" fill="#132f43">Equal normalized moduli</text>
+<path d="M657 560a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" fill="none" stroke="#15283f" stroke-width="1.6"/>
+<text x="693.00" y="565.00" text-anchor="start" font-size="16" font-weight="400" fill="#132f43">35 extensions under the original</text>
+<text x="693.00" y="587.00" text-anchor="start" font-size="16" font-weight="400" fill="#132f43">constraints, marked with rings</text>
+<text x="646.00" y="635.00" text-anchor="start" font-size="16" font-weight="400" fill="#132f43">Agreement measures sensitivity to the two</text>
+<text x="646.00" y="658.00" text-anchor="start" font-size="16" font-weight="400" fill="#132f43">conditions. Neither is a physical reference.</text>
+</g></svg>

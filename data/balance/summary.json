@@ -1,0 +1,164 @@
+{
+  "check_tolerance": 1e-06,
+  "equilibrium": {
+    "legacy": {
+      "n": 40,
+      "shortening": 5,
+      "maxima": {
+        "force_residual": 5.112296674264831e-10,
+        "moment_residual": 1.8498211764614998e-10,
+        "work_residual": 5.624466260619652e-10,
+        "peak_vm_over_E": 2112.574876017784
+      }
+    },
+    "fixed": {
+      "n": 40,
+      "shortening": 40,
+      "maxima": {
+        "force_residual": 1.7532321831057824e-13,
+        "moment_residual": 5.2111090509004047e-14,
+        "work_residual": 3.2316815568899515e-12,
+        "peak_vm_over_E": 185.5147331748759
+      }
+    },
+    "balanced": {
+      "n": 302,
+      "shortening": 302,
+      "maxima": {
+        "force_residual": 1.1697045358026763e-11,
+        "moment_residual": 8.347564571902793e-12,
+        "work_residual": 2.1938840633288648e-10,
+        "peak_vm_over_E": 185.51726937039453
+      }
+    }
+  },
+  "candidates": 300,
+  "fixed_CM_GPa": 16.219763641015174,
+  "opposed_CM_GPa": 15.903969751803096,
+  "fixed_ET_GPa": 17.65125135215115,
+  "opposed_ET_GPa": 17.37509647510338,
+  "fixed_passes": 206,
+  "opposed_passes": 177,
+  "paired_counts": {
+    "both": 176,
+    "fixed_only": 30,
+    "opposed_only": 1,
+    "neither": 93
+  },
+  "historical_extensions": 35,
+  "maximum_cross_work_residual": 5.511651542191617e-09,
+  "individual_ET_counts": {
+    "Jmean": 39,
+    "Jmax": 73,
+    "range_integral": 0,
+    "rise_integral": 96
+  },
+  "sensitivity": [
+    {
+      "omitted": "none",
+      "ET_passes": 0,
+      "fixed_joint": 0,
+      "opposed_joint": 0
+    },
+    {
+      "omitted": "Jmean",
+      "ET_passes": 0,
+      "fixed_joint": 0,
+      "opposed_joint": 0
+    },
+    {
+      "omitted": "Jmax",
+      "ET_passes": 0,
+      "fixed_joint": 0,
+      "opposed_joint": 0
+    },
+    {
+      "omitted": "range_integral",
+      "ET_passes": 18,
+      "fixed_joint": 16,
+      "opposed_joint": 14
+    },
+    {
+      "omitted": "rise_integral",
+      "ET_passes": 0,
+      "fixed_joint": 0,
+      "opposed_joint": 0
+    }
+  ],
+  "fixed_over_opposed": {
+    "median": 1.0236312412480126,
+    "minimum": 1.0006119302482095,
+    "maximum": 33.63357618655748,
+    "largest_case": "SYS_009",
+    "at_least_2": [
+      "SRS_026",
+      "SRS_027",
+      "SRS_092",
+      "STR_046",
+      "STR_068",
+      "STR_074",
+      "STR_096",
+      "SYS_009",
+      "SYS_015",
+      "SYS_029",
+      "SYS_035",
+      "SYS_044",
+      "SYS_047",
+      "SYS_052",
+      "SYS_064",
+      "SYS_088",
+      "SYS_095",
+      "SYS_096",
+      "SYS_098",
+      "SYS_100"
+    ],
+    "at_least_10": [
+      "SRS_026",
+      "SRS_027",
+      "STR_074",
+      "STR_096",
+      "SYS_009",
+      "SYS_044",
+      "SYS_047",
+      "SYS_052",
+      "SYS_100"
+    ]
+  },
+  "threshold_sensitivity": [
+    {
+      "fraction_of_CM": 0.95,
+      "fixed": 242,
+      "opposed": 213,
+      "both": 212,
+      "different": 31
+    },
+    {
+      "fraction_of_CM": 0.99,
+      "fixed": 216,
+      "opposed": 189,
+      "both": 188,
+      "different": 29
+    },
+    {
+      "fraction_of_CM": 1.0,
+      "fixed": 206,
+      "opposed": 177,
+      "both": 176,
+      "different": 31
+    },
+    {
+      "fraction_of_CM": 1.01,
+      "fixed": 192,
+      "opposed": 170,
+      "both": 168,
+      "different": 26
+    },
+    {
+      "fraction_of_CM": 1.05,
+      "fixed": 102,
+      "opposed": 97,
+      "both": 88,
+      "different": 23
+    }
+  ]
+}

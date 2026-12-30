@@ -1,0 +1,190 @@
+{
+  "candidates": 300,
+  "pressure_Pa": 1000000.0,
+  "length_um": 60,
+  "highest_phase_Young_GPa": 150.0,
+  "ET_thresholds": {
+    "Jmean": 5.76655123957804,
+    "Jmax": 113.80824634344926,
+    "range_integral": 0.4550119133198107,
+    "rise_integral": 4.8547941612955
+  },
+  "individual_ET_counts": {
+    "Jmean": 39,
+    "Jmax": 73,
+    "range_integral": 0,
+    "rise_integral": 96
+  },
+  "historical": {
+    "CM_GPa": 2.0935386030163263,
+    "passes": 63
+  },
+  "sensitivity": [
+    {
+      "omitted": "none",
+      "ET_pass": 0,
+      "joint_historical": 0,
+      "joint_original_eq19": 0,
+      "joint_original_sign_bounds": [
+        0,
+        0
+      ],
+      "joint_original_extended_bounds": [
+        0,
+        0
+      ],
+      "joint_fixed_sign_bounds": [
+        0,
+        0
+      ]
+    },
+    {
+      "omitted": "Jmean",
+      "ET_pass": 0,
+      "joint_historical": 0,
+      "joint_original_eq19": 0,
+      "joint_original_sign_bounds": [
+        0,
+        0
+      ],
+      "joint_original_extended_bounds": [
+        0,
+        0
+      ],
+      "joint_fixed_sign_bounds": [
+        0,
+        0
+      ]
+    },
+    {
+      "omitted": "Jmax",
+      "ET_pass": 0,
+      "joint_historical": 0,
+      "joint_original_eq19": 0,
+      "joint_original_sign_bounds": [
+        0,
+        0
+      ],
+      "joint_original_extended_bounds": [
+        0,
+        0
+      ],
+      "joint_fixed_sign_bounds": [
+        0,
+        0
+      ]
+    },
+    {
+      "omitted": "range_integral",
+      "ET_pass": 18,
+      "joint_historical": 5,
+      "joint_original_eq19": 9,
+      "joint_original_sign_bounds": [
+        9,
+        11
+      ],
+      "joint_original_extended_bounds": [
+        9,
+        11
+      ],
+      "joint_fixed_sign_bounds": [
+        16,
+        16
+      ]
+    },
+    {
+      "omitted": "rise_integral",
+      "ET_pass": 0,
+      "joint_historical": 0,
+      "joint_original_eq19": 0,
+      "joint_original_sign_bounds": [
+        0,
+        0
+      ],
+      "joint_original_extended_bounds": [
+        0,
+        0
+      ],
+      "joint_fixed_sign_bounds": [
+        0,
+        0
+      ]
+    }
+  ],
+  "original": {
+    "support_id": "rigid_motion_suppression",
+    "CM_GPa": 31.76947813512068,
+    "ET_GPa": 33.295267733033114,
+    "eq19_passes": 151,
+    "sign_admissible": 265,
+    "nonshortening": [
+      "SRS_016",
+      "SRS_025",
+      "SRS_026",
+      "SRS_051",
+      "SRS_065",
+      "SRS_067",
+      "SRS_069",
+      "SRS_086",
+      "SRS_092",
+      "STR_009",
+      "STR_012",
+      "STR_032",
+      "STR_038",
+      "STR_043",
+      "STR_045",
+      "STR_052",
+      "STR_055",
+      "STR_065",
+      "STR_067",
+      "STR_078",
+      "STR_087",
+      "STR_092",
+      "STR_095",
+      "SYS_063",
+      "SYS_066",
+      "SYS_074",
+      "SYS_077",
+      "SYS_081",
+      "SYS_082",
+      "SYS_085",
+      "SYS_087",
+      "SYS_089",
+      "SYS_090",
+      "SYS_094",
+      "SYS_097"
+    ],
+    "above_phase_young": [
+      "SRS_015"
+    ],
+    "sign_bounds": [
+      149,
+      184
+    ],
+    "extended_bounds": [
+      148,
+      184
+    ],
+    "historical_changes_among_shortening": 108,
+    "max_abs_strain": 0.016545247667533937
+  },
+  "fixed": {
+    "support_id": "fixed_x0",
+    "CM_GPa": 16.219763641015174,
+    "ET_GPa": 17.65125135215115,
+    "eq19_passes": 206,
+    "sign_admissible": 300,
+    "nonshortening": [],
+    "above_phase_young": [],
+    "sign_bounds": [
+      206,
+      206
+    ],
+    "extended_bounds": [
+      206,
+      206
+    ],
+    "historical_changes_among_shortening": 149,
+    "max_abs_strain": 0.004505422921685791
+  }
+}

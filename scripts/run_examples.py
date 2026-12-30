@@ -3,6 +3,8 @@ from pathlib import Path
 import argparse
 from io import BytesIO
 from image_store import image_bytes
+from relative_screen import compute as screen_faces
+from check_balance import evaluate as check_balance
 import csv
 import json
 import sys
@@ -28,6 +30,7 @@ def main():
     parser.add_argument("--count", type=int, default=20)
     parser.add_argument("--seed", type=int, default=1729)
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--legacy-screen", action="store_true", help="Also export the historical single-face sensitivity tables")
     args = parser.parse_args()
     if args.out.resolve().is_relative_to(ROOT / "data"):
         parser.error("Choose an output directory outside data/")
@@ -49,22 +52,26 @@ def main():
     write_csv(args.out / "image_descriptors.csv", descriptors)
     write_csv(args.out / "descriptor_group_means.csv", means)
     endpoints = response_endpoints(ROOT / "data")
-    screening = classify_responses(endpoints)
-    write_csv(args.out / "response_screening.csv", screening)
-    subset = mechanical_subset(ROOT / "data", screening)
-    write_csv(args.out / "mechanical_subset.csv", subset)
-    candidates = [row for row in screening if row["role"] == "candidate"]
-    print("All candidate electrothermal records retained. Pending mechanical decisions are blank.")
+    rows, summary = screen_faces()
+    _, supported, equilibrium = check_balance()
+    write_csv(args.out / "supported_screen.csv", supported)
+    (args.out / "support_summary.json").write_text(
+        json.dumps(equilibrium, indent=2, allow_nan=False) + "\n", encoding="utf8", newline="\n")
+    write_csv(args.out / "face_screen.csv", rows)
+    (args.out / "relative_summary.json").write_text(
+        json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf8", newline="\n")
+    if args.legacy_screen:
+        screening = classify_responses(endpoints)
+        write_csv(args.out / "response_screening.csv", screening)
+        write_csv(args.out / "mechanical_subset.csv", mechanical_subset(ROOT / "data", screening))
     report = dict(
         saved_image_groups={row["group"]: row["images"] for row in means},
-        response_records=len(screening), candidate_records=len(candidates),
+        response_records=len(rows), candidate_records=summary["candidates"],
         structure_response_check=check_structure_response_table(ROOT / "data", endpoints),
-        mechanical_candidates=len(subset),
-        pending_mechanical_candidates=len(candidates) - len(subset),
-        subset_modulus_pass=sum(r["meets_modulus_condition"] for r in subset),
-        subset_joint_pass=sum(r["meets_both_conditions"] for r in subset),
-        upper_log_outliers=[r["record_id"] for r in candidates if r["current_review"] == "upper_log_outlier"],
-        scope="Historical arithmetic only. Use audit_evidence.py for paired face means and fixed-support results.",
+        original_support_diagnostic=summary["original"], fixed_support=summary["fixed"],
+        joint_screen=equilibrium["sensitivity"][0], exported_legacy=bool(args.legacy_screen),
+        current_screen="supported_screen.csv", paired_counts=equilibrium["paired_counts"],
+        scope="Fixed support and opposed pressures use separate benchmarks. Original support is diagnostic only. See docs/balance.md.",
     )
     if not args.skip_generation:
         import torch

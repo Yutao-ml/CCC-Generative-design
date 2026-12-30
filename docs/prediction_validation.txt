@@ -1,4 +1,7 @@
-Prediction validation | CCC-Generative-design 1.8.0
+Historical prediction validation | Results retained from version 1.8.0
+
+The overlap below refers to the joint penalty. The current-only comparison
+in CORRECTIONS.md uses the six highest peak currents on the same 60 cases.
 
 Scope
 The historical configuration and the historical-library refit use the same

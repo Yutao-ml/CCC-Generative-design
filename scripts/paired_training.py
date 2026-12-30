@@ -13,7 +13,7 @@ from dmegan_examples.inference import load_generator
 from dmegan_examples.registered import encode
 
 DATA = ROOT / 'data/paired'
-ARMS = {'B': None, 'Z': 0., 'F': 0.08, 'A': None}
+ARMS = {'B': None, 'Z': 0., 'F': 0.08, 'A': None, 'D': None}
 SEEDS = (6101, 6102, 6103)
 DRAWS = 16
 
@@ -32,13 +32,15 @@ def critic(path):
     return torch.load(io.BytesIO(buffer), map_location='cpu', weights_only=True)
 
 
-def branch(out, key, seed, weights, settings, device, smoke):
+def branch(out, key, seed, weights, settings, device, smoke, fork_last=False):
     args = make_args(ROOT / 'configs/agent_training.json', out, device, False)
     args.seed, args.ensemble_seed = seed, 1729 + 917
     args.physics_feedback_min_epoch = 271
     args.initialize_feedback_gain = True
     args.aligned_area = True
     args.constant_weight = ARMS[key]
+    args.decay_only = key == 'D'
+    args.fork_last_gain = fork_last
     args.continuation = weights
     args.epochs = 272 if smoke else 286
     args.control_batches = 1 if smoke else 4
@@ -46,7 +48,8 @@ def branch(out, key, seed, weights, settings, device, smoke):
         args.physics_feedback_database = DATA / 'development.csv'
         args.physics_rff_gamma = settings['gamma']
         args.physics_ridge = settings['ridge']
-    return agent_training.train(args)['final_generator']
+    result = agent_training.train(args)
+    return result if fork_last else result['final_generator']
 
 
 @torch.no_grad()
@@ -69,8 +72,14 @@ def main():
     p.add_argument('--critic', type=Path, help='Local directory containing an indexed critic state for continuation')
     p.add_argument('--device', default='cuda', choices=['cuda', 'cpu'])
     p.add_argument('--smoke', action='store_true')
-    p.add_argument('--arms', default='BZFA')
+    p.add_argument('--arms', default='BZFA',
+                   help='B initial, Z zero, F fixed, A adaptive. Add D for decay only.')
     args = p.parse_args()
+    if not args.arms or set(args.arms) - set(ARMS) or len(set(args.arms)) != len(args.arms):
+        p.error('Select a nonempty string of distinct letters from BZFAD')
+    if args.out.resolve().is_relative_to((ROOT / 'data').resolve()) or (
+            args.out.exists() and (not args.out.is_dir() or any(args.out.iterdir()))):
+        p.error('Use a new or empty output directory outside data/')
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True, warn_only=True)
     args.out.mkdir(parents=True, exist_ok=True)

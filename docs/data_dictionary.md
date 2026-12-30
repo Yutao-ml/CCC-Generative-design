@@ -1,5 +1,7 @@
 # Example data and computation definitions
 
+The current mechanical output is the [paired screen](../data/balance/supported_screen.csv). The [balance checks](balance.md) explain both loading conditions and all units. The [earlier two-face table](../data/relative/face_screen.csv) preserves the original constraints as a diagnostic. Use the legacy option only to reconstruct the old loaded-face exports described below.
+
 ## Images and checkpoint
 
 Characterization PNG files are RGB carbon-element maps. The reference loader extracts the red channel, resizes it bilinearly to 512x512 pixels and divides intensities by 255. The resulting normalized two-dimensional fields are used for morphology analysis. Their numeric filename order is preserved.
@@ -51,7 +53,7 @@ The example script reports per-image descriptors and arithmetic group means for 
 
 ## Response data
 
-`thermal_history.csv` contains 0-50 ms records at 10 ms intervals. `Tmax_C` and `Tmin_C` are extrema in degrees Celsius; `DeltaT_K` is their difference in kelvin. `Jmean_A_cm2` and `Jmax_A_cm2` are current-density responses in A/cm^2. `mechanical_response.csv` contains the compression displacement in micrometres and effective compressive modulus in GPa.
+`thermal_history.csv` contains 0-50 ms records at 10 ms intervals. `Tmax_C` and `Tmin_C` are extrema in degrees Celsius; `DeltaT_K` is their difference in kelvin. `Jmean_A_cm2` and `Jmax_A_cm2` are current-density responses in A/cm^2. `mechanical_response.csv` contains the compression displacement in micrometres and the historical single-face modulus in GPa.
 
 The response data contain all 300 candidate records and two benchmark records. The candidates comprise three retained sampling cohorts of 100 entries each. Cohort labels identify selection methods, not independent physical experiments. Only the response columns consumed by these examples are included. The included tables are retained numerical results; running the examples does not solve a finite-element model.
 
@@ -88,7 +90,7 @@ The AR, VAE, diffusion and GAN folders each contain the first 20 saved evaluatio
 
 For this retained table, uniformity is 1/(1+CV) on a 10x10 partition; aggregation is the largest eight-connected carbon component divided by carbon area; interface density uses a 3x3 morphological gradient; radial correlation length is normalized by half the image width. These seven screening descriptors are separate from the 14 per-image evaluation descriptors described above. The response model uses the separate smooth encoding in `feedback_soft21.csv`.
 
-The response columns give average and maximum current density at 20 ms (A/cm^2), integrated temperature range and maximum temperature rise (K*s), and effective compressive modulus (GPa). `Keff_GPa` is the retained column identifier for compressive modulus. `run_id` links each row to the transient and mechanical response tables. The three cohorts draw from one library. The 1,200 paired section fields have distinct numerical content.
+The response columns give average and maximum current density at 20 ms (A/cm^2), integrated temperature range and maximum temperature rise (K*s), and effective compressive modulus (GPa). `Keff_GPa` records the historical single-face calculation. For current compression comparisons join `run_id` to `record_id` in [the supported screen](../data/balance/supported_screen.csv). Use `fixed_GPa` and `fixed_pass` for the bonded end, or `opposed_GPa` and `opposed_pass` for opposed pressures. The [original two-face table](../data/relative/face_screen.csv) is retained to diagnose the historical sign reversals. `run_id` links each row to the transient and mechanical response tables. The three cohorts draw from one library. The 1,200 paired section fields have distinct numerical content.
 
 ## Physical and training settings
 
@@ -97,7 +99,7 @@ The response columns give average and maximum current density at 20 ms (A/cm^2),
 
 ## Generated tables
 
-The example command writes the per-image descriptors, group means and both screening tables under the requested output directory. See [evaluation details](agent_methods.md#prediction-check) for the held-out prediction check on the same retained 300 assemblies.
+The example command writes per-image descriptors, group means, `face_screen.csv` and `relative_summary.json` under the requested output directory. Add `--legacy-screen` to export `response_screening.csv` and `mechanical_subset.csv` for historical comparisons. See [evaluation details](agent_methods.md#prediction-check) for the held-out prediction check on the same retained 300 assemblies.
 
 ## Checkpoint storage
 

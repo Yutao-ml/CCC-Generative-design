@@ -1,0 +1,69 @@
+{
+  "template_sha256": "a55364afc3e433b35406ca8cc7ee1314b2213e5638bf88bbe47c77b50bba5bda",
+  "reference_section_sha256": {
+    "ET_selected": [
+      "93d8c122bf243bfe6a6bd7a40597708f35a0ab4755e2958eabe0fb5f333bcee0",
+      "b4de093e1fdcd81b1a90634155a519f5fb3f93df72c10c8229b9dde0861ec6d4",
+      "9968cf4402046b7ab935ea929434f14775c03b00e97de98df7cd7d35c4b97e40",
+      "0fd1f741289eecfb23d73cd8a882174d6f4d47df149becfe61206b451dad3d3b"
+    ],
+    "CM_selected": [
+      "61611ca0c36fbcd8e30647fcedc39b0b2953886acf4735907f2f5c3f8891987c",
+      "61611ca0c36fbcd8e30647fcedc39b0b2953886acf4735907f2f5c3f8891987c",
+      "61611ca0c36fbcd8e30647fcedc39b0b2953886acf4735907f2f5c3f8891987c",
+      "df2823c1733f7849a75c1c6b05787057a517628731c1ee4d1fec318b06e5181d"
+    ]
+  },
+  "original": {
+    "source": "PairedOriginal.java",
+    "sha256": "2858199a881415622070e418c866cce06c05b89ba0e7e342e246a9b32a7fd917",
+    "lines": {
+      "88": "mech.set(\"expr\", new String[] {\"avgop_top(x)\", \"avgop_bottom_qc(x)\", \"avgop_top(u)\", \"avgop_bottom_qc(u)\", \"abs(avgop_top(u)-avgop_bottom_qc(u))\", \"P_comp*60[um]/abs(avgop_top(u)-avgop_bottom_qc(u))\", \"abs(avgop_top(u))\", \"P_comp*60[um]/abs(avgop_top(u))\", \"maxop1(solid.misesGp/E_eff)\"});",
+      "97": "String[] qc={\"gen28stats\", \"12\", args[2], \"fixed\", \"mechanics\"};",
+      "216": "model.param().set(\"P_comp\", qc[2] + \"[Pa]\");",
+      "275": "comp.physics(\"solid\").feature(\"bndl_gen2\").selection().set(new int[] {6});",
+      "276": "comp.physics(\"solid\").feature(\"bndl_gen2\").set(\"forceType\", \"FollowerPressure\");",
+      "277": "comp.physics(\"solid\").feature(\"bndl_gen2\").set(\"pressure\", \"p_mech*P_comp\");",
+      "297": "if (statsLight) { surfaceElements=Integer.parseInt(qc[1]); sweptElements=3; }",
+      "308": "comp.mesh(\"mesh1\").feature(\"map1\").feature(\"dis1\").set(\"numelem\", surfaceElements);",
+      "309": "comp.mesh(\"mesh1\").feature(\"swe1\").feature(\"dis1\").set(\"numelem\", sweptElements);",
+      "316": "comp.cpl(\"avgop_top\").selection().set(new int[] {6});",
+      "319": "comp.cpl(\"avgop_bottom_qc\").selection().set(new int[] {1});",
+      "325": "model.study(\"std2\").create(\"stat\", \"Stationary\");",
+      "326": "model.study(\"std2\").feature(\"stat\").set(\"activate\", new String[] {\"ec\",\"off\",\"ht\",\"off\",\"solid\",\"on\"});",
+      "329": "model.param().set(\"p_mech\", \"1\");",
+      "330": "comp.physics(\"solid\").feature(\"roller_gen21\").active(false);",
+      "331": "comp.physics(\"solid\").feature(\"rms_gen21\").active(true);",
+      "332": "comp.physics(\"solid\").feature(\"fix1\").selection().set(new int[]{1});",
+      "333": "comp.physics(\"solid\").feature(\"fix1\").active(false);",
+      "338": "for(int j=0;j<4;j++) model.func(\"int\"+(j+1)).importData(inputs[index+1+j]);",
+      "341": "model.study(\"std2\").run();"
+    }
+  },
+  "fixed": {
+    "source": "AuditMechanicalPopulation.java",
+    "sha256": "2ab90e491167214cd3c10b3ee51920b0944694e88753eb32feb0f7c04d25a9d9",
+    "lines": {
+      "88": "mech.set(\"expr\", new String[] {\"avgop_top(x)\", \"avgop_bottom_qc(x)\", \"avgop_top(u)\", \"avgop_bottom_qc(u)\", \"abs(avgop_top(u)-avgop_bottom_qc(u))\", \"P_comp*60[um]/abs(avgop_top(u)-avgop_bottom_qc(u))\", \"abs(avgop_top(u))\", \"P_comp*60[um]/abs(avgop_top(u))\", \"maxop1(solid.misesGp/E_eff)\"});",
+      "97": "String[] qc={\"gen28stats\", \"12\", args[2], \"fixed\", \"mechanics\"};",
+      "216": "model.param().set(\"P_comp\", qc[2] + \"[Pa]\");",
+      "275": "comp.physics(\"solid\").feature(\"bndl_gen2\").selection().set(new int[] {6});",
+      "276": "comp.physics(\"solid\").feature(\"bndl_gen2\").set(\"forceType\", \"FollowerPressure\");",
+      "277": "comp.physics(\"solid\").feature(\"bndl_gen2\").set(\"pressure\", \"p_mech*P_comp\");",
+      "297": "if (statsLight) { surfaceElements=Integer.parseInt(qc[1]); sweptElements=3; }",
+      "308": "comp.mesh(\"mesh1\").feature(\"map1\").feature(\"dis1\").set(\"numelem\", surfaceElements);",
+      "309": "comp.mesh(\"mesh1\").feature(\"swe1\").feature(\"dis1\").set(\"numelem\", sweptElements);",
+      "316": "comp.cpl(\"avgop_top\").selection().set(new int[] {6});",
+      "319": "comp.cpl(\"avgop_bottom_qc\").selection().set(new int[] {1});",
+      "325": "model.study(\"std2\").create(\"stat\", \"Stationary\");",
+      "326": "model.study(\"std2\").feature(\"stat\").set(\"activate\", new String[] {\"ec\",\"off\",\"ht\",\"off\",\"solid\",\"on\"});",
+      "329": "model.param().set(\"p_mech\", \"1\");",
+      "330": "comp.physics(\"solid\").feature(\"roller_gen21\").active(false);",
+      "331": "comp.physics(\"solid\").feature(\"rms_gen21\").active(false);",
+      "332": "comp.physics(\"solid\").feature(\"fix1\").selection().set(new int[]{1});",
+      "333": "comp.physics(\"solid\").feature(\"fix1\").active(true);",
+      "338": "for(int j=0;j<4;j++) model.func(\"int\"+(j+1)).importData(inputs[index+1+j]);",
+      "341": "model.study(\"std2\").run();"
+    }
+  }
+}

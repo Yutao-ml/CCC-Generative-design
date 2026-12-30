@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import hashlib
 import json
@@ -3671,7 +3672,44 @@ def train(args: argparse.Namespace) -> Dict[str, object]:
     epoch_topology_error_history: List[Tuple[float, float, float]] = []
 
     start_epoch = 271 if continuation is not None else 1
-    for epoch in range(start_epoch, args.epochs + 1):
+    fork = getattr(args, "fork_last_gain", False)
+    schedule = list(range(start_epoch, args.epochs + 1))
+    if fork:
+        if start_epoch != 271 or args.epochs != 286 or physics_feedback is None:
+            raise ValueError("The final-window contrast requires the paired 271-286 protocol")
+        schedule.append(args.epochs)
+        adaptive_final = None
+        applied = []
+    for epoch in schedule:
+        if fork and epoch == args.epochs:
+            if adaptive_final is None:
+                snapshot = copy.deepcopy((generator.state_dict(), discriminator.state_dict(),
+                                          optimizer_g.state_dict(), optimizer_d.state_dict(),
+                                          last_stats, global_step, physics_feedback))
+                rng = (random.getstate(), np.random.get_state(), torch.get_rng_state(),
+                       torch.cuda.get_rng_state(device) if device.type == "cuda" else None)
+            else:
+                g0, d0, og, od, last_stats, global_step, physics_feedback = snapshot
+                generator.load_state_dict(g0)
+                discriminator.load_state_dict(d0)
+                optimizer_g.load_state_dict(og)
+                optimizer_d.load_state_dict(od)
+                random.setstate(rng[0])
+                np.random.set_state(rng[1])
+                torch.set_rng_state(rng[2])
+                if rng[3] is not None:
+                    torch.cuda.set_rng_state(rng[3], device)
+                physics_feedback.args.decay_only = True
+                physics_feedback.gain = applied[-2] * args.physics_feedback_decay
+                dirs["logs"] = dirs["logs"] / "decay"
+                dirs["logs"].mkdir()
+        if fork:
+            applied.append(float(physics_feedback.gain))
+            if epoch < args.epochs:
+                expected = (0. if epoch == 271 else
+                            args.physics_feedback_initial_gain * args.physics_feedback_decay ** (epoch - 271))
+                if not math.isclose(applied[-1], expected, rel_tol=1e-12):
+                    raise ValueError("The adaptive weight deviated before the planned branch")
         epoch_start = time.perf_counter()
         if physics_feedback is not None:
             physics_feedback.begin_epoch(epoch, last_stats)
@@ -4142,6 +4180,11 @@ def train(args: argparse.Namespace) -> Dict[str, object]:
             if g_update_count != args.control_batches:
                 raise RuntimeError("Control windows must have the same number of generator steps")
             if epoch == args.epochs:
+                if fork:
+                    if adaptive_final is None:
+                        adaptive_final = copy.deepcopy(generator).eval()
+                        continue
+                    return {"A": adaptive_final, "D": generator.eval(), "applied": applied}
                 return {"final_generator": generator.eval(), "final_epoch": epoch}
             continue
         epoch_topology_error_history.append(
